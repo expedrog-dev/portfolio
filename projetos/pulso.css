@@ -1,0 +1,928 @@
+/* Página Pulso: iPhone em CSS/SVG, tour guiado externo, claro/escuro e estudo de caso. */
+
+:root {
+  color-scheme: dark light;
+  --p-bg: #080d16;
+  --p-surface: #101d32;
+  --p-surface-elevated: #14233b;
+  --p-text: #e7efff;
+  --p-muted: #a9c3e8;
+  --p-border: #30435e;
+  --p-accent: #83b5ff;
+  --p-btn-bg: #2864c7;
+  --p-btn-hover: #3477dc;
+  --p-btn-text: #ffffff;
+  --p-focus: #83b5ff;
+  --p-chip-bg: rgba(131, 181, 255, 0.08);
+  --p-tour-bg: #122139;
+  --p-tour-shadow: 0 22px 54px rgba(2, 6, 15, 0.55);
+  --p-hotspot: #83b5ff;
+  --p-hotspot-ring: rgba(131, 181, 255, 0.35);
+  --p-empty-bg: #0d182b;
+  --p-phone-scale: 0.78;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --p-bg: #f5f7fb;
+  --p-surface: #ffffff;
+  --p-surface-elevated: #edf2fa;
+  --p-text: #0c1729;
+  --p-muted: #3b4f6e;
+  --p-border: #c5d3e8;
+  --p-accent: #1b54b5;
+  --p-btn-bg: #1b54b5;
+  --p-btn-hover: #154496;
+  --p-btn-text: #ffffff;
+  --p-focus: #1b54b5;
+  --p-chip-bg: rgba(27, 84, 181, 0.08);
+  --p-tour-bg: #ffffff;
+  --p-tour-shadow: 0 18px 46px rgba(12, 23, 41, 0.14);
+  --p-hotspot: #1b54b5;
+  --p-hotspot-ring: rgba(27, 84, 181, 0.28);
+  --p-empty-bg: #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --p-bg: #f5f7fb;
+    --p-surface: #ffffff;
+    --p-surface-elevated: #edf2fa;
+    --p-text: #0c1729;
+    --p-muted: #3b4f6e;
+    --p-border: #c5d3e8;
+    --p-accent: #1b54b5;
+    --p-btn-bg: #1b54b5;
+    --p-btn-hover: #154496;
+    --p-btn-text: #ffffff;
+    --p-focus: #1b54b5;
+    --p-chip-bg: rgba(27, 84, 181, 0.08);
+    --p-tour-bg: #ffffff;
+    --p-tour-shadow: 0 18px 46px rgba(12, 23, 41, 0.14);
+    --p-hotspot: #1b54b5;
+    --p-hotspot-ring: rgba(27, 84, 181, 0.28);
+    --p-empty-bg: #ffffff;
+  }
+}
+
+body.page-pulso {
+  background: var(--p-bg);
+  color: var(--p-text);
+  overflow-x: clip;
+}
+
+body.page-pulso p {
+  color: var(--p-muted);
+}
+
+body.page-pulso .header,
+body.page-pulso .nav-contact,
+body.page-pulso .meta span,
+body.page-pulso .detail-content > section {
+  border-color: var(--p-border);
+}
+
+body.page-pulso .brand span,
+body.page-pulso .eyebrow-accent {
+  color: var(--p-accent);
+}
+
+body.page-pulso .button {
+  background: var(--p-btn-bg);
+  color: var(--p-btn-text);
+  gap: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+body.page-pulso .button:hover {
+  background: var(--p-btn-hover);
+}
+
+body.page-pulso .button.button-secondary {
+  background: transparent;
+  color: var(--p-text);
+  border-color: var(--p-border);
+}
+
+body.page-pulso .button.button-secondary:hover {
+  background: var(--p-surface-elevated);
+  border-color: var(--p-accent);
+}
+
+body.page-pulso .button.button-ghost {
+  background: var(--p-chip-bg);
+  color: var(--p-accent);
+  border-color: var(--p-border);
+}
+
+body.page-pulso .button.button-ghost:hover {
+  background: var(--p-surface-elevated);
+}
+
+body.page-pulso a:focus-visible,
+body.page-pulso button:focus-visible,
+body.page-pulso [tabindex]:focus-visible {
+  outline: 3px solid var(--p-focus);
+  outline-offset: 4px;
+}
+
+/* Barra superior da página (voltar + alternador de tema) */
+.pulso-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  padding-bottom: 12px;
+}
+
+.pulso-topbar .back {
+  margin-bottom: 0;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--p-border);
+  border-radius: 999px;
+  background: var(--p-surface);
+}
+
+.theme-switch button {
+  background: transparent;
+  color: var(--p-muted);
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-switch button[aria-pressed="true"] {
+  background: var(--p-btn-bg);
+  color: var(--p-btn-text);
+}
+
+/* Hero mobile-first */
+.pulso-hero {
+  position: relative;
+  padding-top: 20px;
+  padding-bottom: 64px;
+}
+
+.pulso-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Coluna do iPhone */
+.phone-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone-stage {
+  position: relative;
+  width: min(334px, 100%);
+  display: flex;
+  justify-content: center;
+}
+
+/* Moldura do iPhone desenhada em CSS/SVG */
+.iphone-device {
+  position: relative;
+  padding: 10px;
+  border-radius: calc(48px * var(--p-phone-scale));
+  background: linear-gradient(155deg, #3c4658 0%, #171c26 48%, #2e3748 100%);
+  box-shadow:
+    0 24px 56px rgba(3, 8, 18, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(169, 195, 232, 0.22);
+}
+
+:root[data-theme="light"] .iphone-device {
+  box-shadow:
+    0 24px 52px rgba(12, 23, 41, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .iphone-device {
+    box-shadow:
+      0 24px 52px rgba(12, 23, 41, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Botões laterais de hardware */
+.hw-btn {
+  position: absolute;
+  background: linear-gradient(180deg, #4b566b, #232a37);
+  pointer-events: none;
+}
+
+.hw-action {
+  left: -3px;
+  top: 16%;
+  width: 3px;
+  height: 20px;
+  border-radius: 3px 0 0 3px;
+}
+
+.hw-vol-up {
+  left: -3px;
+  top: 23%;
+  width: 3px;
+  height: 40px;
+  border-radius: 3px 0 0 3px;
+}
+
+.hw-vol-down {
+  left: -3px;
+  top: 31%;
+  width: 3px;
+  height: 40px;
+  border-radius: 3px 0 0 3px;
+}
+
+.hw-power {
+  right: -3px;
+  top: 26%;
+  width: 3px;
+  height: 58px;
+  border-radius: 0 3px 3px 0;
+}
+
+.iphone-bezel {
+  background: #06090e;
+  border-radius: calc(40px * var(--p-phone-scale));
+  padding: 4px;
+}
+
+.iphone-screen {
+  position: relative;
+  border-radius: calc(36px * var(--p-phone-scale));
+  overflow: hidden;
+  background: #0d131d;
+}
+
+/* Barra de status + Dynamic Island acima do viewport 390x844 (mantém a faixa de demo 100% visível) */
+.iphone-statusbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: calc(40px * var(--p-phone-scale));
+  padding: 0 calc(20px * var(--p-phone-scale));
+  background: #0d131d;
+  color: #f3f6fc;
+  user-select: none;
+}
+
+.sb-time {
+  font-size: calc(12px * var(--p-phone-scale));
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dynamic-island {
+  width: calc(102px * var(--p-phone-scale));
+  height: calc(25px * var(--p-phone-scale));
+  background: #000000;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: calc(8px * var(--p-phone-scale));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.di-camera {
+  width: calc(9px * var(--p-phone-scale));
+  height: calc(9px * var(--p-phone-scale));
+  display: block;
+}
+
+.sb-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(5px * var(--p-phone-scale));
+}
+
+.sb-icons svg {
+  height: calc(11px * var(--p-phone-scale));
+  width: auto;
+  display: block;
+}
+
+/* Viewport exato em proporção 390x844 */
+.phone-viewport-box {
+  position: relative;
+  width: calc(390px * var(--p-phone-scale));
+  height: calc(844px * var(--p-phone-scale));
+  overflow: hidden;
+  background: #f3f7f4;
+}
+
+.phone-viewport-inner {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  transform: scale(var(--p-phone-scale));
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+.phone-viewport-inner iframe {
+  display: block;
+  width: 390px;
+  height: 844px;
+  border: 0;
+  background: #f3f7f4;
+}
+
+/* Fallback (8 s) */
+.phone-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #f3f7f4;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-fallback img {
+  width: 390px;
+  height: 844px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.phone-fallback-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(8, 13, 22, 0.94);
+  color: #f1f5ff;
+  border: 1px solid rgba(131, 181, 255, 0.38);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body.page-pulso .phone-fallback-bar p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #e6f0ff;
+}
+
+.phone-fallback-bar .button {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* Home bar abaixo do app */
+.iphone-homebar {
+  height: calc(18px * var(--p-phone-scale));
+  background: #0d131d;
+  display: grid;
+  place-items: center;
+}
+
+.iphone-homebar span {
+  width: calc(116px * var(--p-phone-scale));
+  height: calc(4px * var(--p-phone-scale));
+  border-radius: 999px;
+  background: rgba(243, 246, 252, 0.52);
+}
+
+/* Camada de alvo do tour (não bloqueia toques no iframe) */
+.tour-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.tour-hotspot {
+  position: absolute;
+  left: var(--hx, 50%);
+  top: var(--hy, 50%);
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 2.5px solid var(--p-hotspot);
+  background: var(--p-hotspot-ring);
+  box-shadow: 0 0 0 6px rgba(40, 100, 199, 0.2);
+  opacity: 0;
+  transition: left 0.25s ease, top 0.25s ease, opacity 0.2s ease;
+}
+
+.tour-hotspot.is-active {
+  opacity: 1;
+  animation: tourPulse 1.8s ease-in-out infinite;
+}
+
+.tour-hotspot::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: var(--p-hotspot);
+}
+
+@keyframes tourPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(40, 100, 199, 0.22);
+  }
+  50% {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 12px rgba(40, 100, 199, 0.08);
+  }
+}
+
+.phone-status-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--p-muted);
+  text-align: center;
+}
+
+.link-inline {
+  background: transparent;
+  border: 0;
+  padding: 4px 2px;
+  color: var(--p-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Coluna de apresentação + balão do tour */
+.hero-copy-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pulso-intro h1 {
+  font-size: clamp(50px, 7vw, 84px);
+  font-weight: 500;
+  letter-spacing: -3.5px;
+  line-height: 1.02;
+  margin: 14px 0 16px;
+}
+
+.pulso-intro h1 .hand {
+  color: var(--p-accent);
+  font-size: 0.72em;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.pulso-tagline {
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.45;
+  color: var(--p-text);
+  max-width: 560px;
+  margin: 0;
+}
+
+.pulso-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pulso-actions .button {
+  border-radius: 6px;
+}
+
+.pulso-meta {
+  margin-top: 20px;
+}
+
+/* Conector SVG entre balão e alvo */
+.tour-connector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.tour-connector path {
+  fill: none;
+  stroke: var(--p-accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+}
+
+.tour-connector circle {
+  fill: var(--p-accent);
+}
+
+/* Balão do tour guiado (por fora do iPhone) */
+.tour-dialog {
+  position: relative;
+  z-index: 5;
+  background: var(--p-tour-bg);
+  border: 1.5px solid var(--p-accent);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--p-tour-shadow);
+  max-width: 520px;
+}
+
+.tour-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.tour-step-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+.tour-skip {
+  background: transparent;
+  border: 1px solid var(--p-border);
+  border-radius: 999px;
+  color: var(--p-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.tour-skip:hover {
+  color: var(--p-text);
+  border-color: var(--p-accent);
+}
+
+.tour-dialog h2 {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  line-height: 1.28;
+  margin: 0 0 8px;
+  color: var(--p-text);
+}
+
+.tour-hint {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--p-muted);
+}
+
+.tour-route-wrap {
+  margin-top: 14px;
+}
+
+.tour-route-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--p-chip-bg);
+  color: var(--p-accent);
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.tour-route-btn:hover {
+  background: var(--p-surface-elevated);
+  border-color: var(--p-accent);
+}
+
+.tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--p-border);
+}
+
+.tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tour-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.tour-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--p-border);
+  background: transparent;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.tour-dot[aria-current="step"]::after {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+}
+
+.tour-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-nav button {
+  border-radius: 8px;
+  padding: 9px 15px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tour-prev {
+  background: transparent;
+  color: var(--p-text);
+  border: 1px solid var(--p-border);
+}
+
+.tour-prev:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tour-next {
+  background: var(--p-btn-bg);
+  color: var(--p-btn-text);
+  border: 1px solid transparent;
+}
+
+.tour-next:hover {
+  background: var(--p-btn-hover);
+}
+
+.tour-kbd-tip {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--p-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Bloco 3 — Estudo de caso */
+.case-study {
+  padding-top: 24px;
+}
+
+.case-study-head {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--p-border);
+}
+
+.case-study-head h2 {
+  margin-bottom: 12px;
+}
+
+.case-text {
+  max-width: 790px;
+  color: var(--p-text);
+}
+
+.case-text p,
+.case-list li {
+  line-height: 1.65;
+}
+
+.case-list li {
+  color: var(--p-muted);
+}
+
+.case-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 14px;
+}
+
+.case-list strong,
+.case-text strong {
+  color: var(--p-text);
+}
+
+.case-text code {
+  font-size: 0.92em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--p-chip-bg);
+}
+
+.diagram-slot {
+  margin: 28px 0 0;
+}
+
+.diagram-slot figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--p-muted);
+}
+
+.diagram-frame {
+  border: 1px solid var(--p-border);
+  border-radius: 12px;
+  background: var(--p-surface);
+  padding: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.diagram-frame svg {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  display: block;
+}
+
+.arch-box { fill: var(--p-surface-elevated); stroke: var(--p-border); stroke-width: 1.5; }
+.arch-inner { fill: var(--p-chip-bg); stroke: var(--p-border); }
+.arch-demo { fill: var(--p-chip-bg); stroke: var(--p-accent); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.arch-line { fill: none; stroke: var(--p-accent); stroke-width: 1.8; }
+.arch-dash { stroke-dasharray: 5 5; }
+.arch-seta { fill: var(--p-accent); }
+.arch-x { stroke: #e5484d; stroke-width: 3; stroke-linecap: round; }
+.arch .arch-t { fill: var(--p-text); font: 600 14px system-ui, -apple-system, sans-serif; }
+.arch .arch-s { fill: var(--p-muted); font: 13px system-ui, -apple-system, sans-serif; }
+.arch .arch-m { fill: var(--p-muted); font: 12px system-ui, -apple-system, sans-serif; }
+.arch .arch-accent { fill: var(--p-accent); }
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.number-slot {
+  border: 1px solid var(--p-border);
+  border-radius: 12px;
+  background: var(--p-surface);
+  padding: 22px;
+  display: grid;
+  gap: 6px;
+}
+
+.number-value {
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--p-accent);
+}
+
+.number-slot span {
+  color: var(--p-muted);
+}
+
+/* Layout iPad / Mac: iPhone de um lado, texto + tour ao lado */
+@media (min-width: 740px) {
+  .pulso-hero-grid {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .phone-stage {
+    width: auto;
+  }
+}
+
+@media (min-width: 1060px) {
+  .pulso-hero-grid {
+    gap: 64px;
+  }
+}
+
+@media (max-width: 739px) {
+  .pulso-topbar {
+    gap: 10px;
+  }
+
+  .theme-switch button {
+    padding: 6px 10px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+
+  .pulso-hero-grid {
+    gap: 22px;
+  }
+
+  /* No celular: iPhone primeiro, tour logo abaixo do iPhone e bloco de texto embaixo */
+  .phone-column {
+    order: 1;
+  }
+
+  .hero-copy-column {
+    order: 2;
+  }
+
+  .tour-dialog {
+    order: -1;
+    max-width: none;
+  }
+
+  .tour-connector {
+    display: none;
+  }
+
+  .numbers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Diagrama legível no celular: rola pro lado em vez de encolher */
+  .diagram-frame {
+    overflow-x: auto;
+    place-items: start;
+    padding: 14px;
+  }
+
+  .diagram-frame svg {
+    min-width: 640px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-hotspot,
+  .tour-hotspot.is-active {
+    animation: none !important;
+    transition: none !important;
+  }
+}

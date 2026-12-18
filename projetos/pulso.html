@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pulso: app de plantões médicos feito pra minha irmã — pensado pra quem tem TDAH. Demonstração interativa e estudo de caso.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#080d16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<title>Pulso — Pedro Garcia</title>
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/PedroHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=logiclab-portraits-20260911">
+<link rel="stylesheet" href="pulso.css?v=pulso-20261217">
+<script src="../script.js?v=logiclab-portraits-20260911" defer></script>
+<script src="pulso.js?v=pulso-20261217" defer></script>
+</head>
+<body class="page-pulso">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="header">
+<a class="brand" href="../index.html" aria-label="pedrog. — Pedro Garcia, início">pedro<span>g.</span></a>
+<nav aria-label="Navegação principal">
+<a href="../index.html#projetos">Projetos</a>
+<a href="../colecao.html">Coleção</a>
+<a href="../index.html#sobre">Sobre</a>
+<a class="nav-contact" href="../index.html#contato">Contato <span aria-hidden="true">↗</span></a>
+</nav>
+</header>
+
+<main id="conteudo">
+<div class="wrap pulso-topbar">
+<a class="back" href="../index.html#projetos">← Todos os projetos</a>
+<div class="theme-switch" role="group" aria-label="Aparência da página">
+<button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+<button type="button" data-theme-choice="light" aria-pressed="false">Claro</button>
+<button type="button" data-theme-choice="dark" aria-pressed="false">Escuro</button>
+</div>
+</div>
+
+<section class="wrap pulso-hero" aria-label="Demonstração interativa do Pulso">
+<div id="pulso-hero-grid" class="pulso-hero-grid">
+<div class="phone-column">
+<div class="phone-stage">
+<div class="iphone-device">
+<span class="hw-btn hw-action" aria-hidden="true"></span>
+<span class="hw-btn hw-vol-up" aria-hidden="true"></span>
+<span class="hw-btn hw-vol-down" aria-hidden="true"></span>
+<span class="hw-btn hw-power" aria-hidden="true"></span>
+
+<div class="iphone-bezel">
+<div class="iphone-screen">
+<div class="iphone-statusbar" aria-hidden="true">
+<span class="sb-time">9:41</span>
+<div class="dynamic-island">
+<svg class="di-camera" viewBox="0 0 12 12" fill="none">
+<circle cx="6" cy="6" r="5" fill="#0d1420"/>
+<circle cx="6" cy="6" r="2.6" fill="#172844"/>
+<circle cx="7" cy="5" r="0.9" fill="#5e87c7" opacity="0.7"/>
+</svg>
+</div>
+<div class="sb-icons">
+<svg viewBox="0 0 16 11" fill="currentColor" aria-hidden="true">
+<rect x="0.5" y="7.5" width="2.5" height="3.5" rx="0.8"/>
+<rect x="4.5" y="5.5" width="2.5" height="5.5" rx="0.8"/>
+<rect x="8.5" y="3" width="2.5" height="8" rx="0.8"/>
+<rect x="12.5" y="0.5" width="2.5" height="10.5" rx="0.8"/>
+</svg>
+<svg viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+<path d="M1.5 3.8C4.8 0.9 10.2 0.9 13.5 3.8"/>
+<path d="M4 6.5C5.9 4.8 9.1 4.8 11 6.5"/>
+<circle cx="7.5" cy="9.4" r="1.1" fill="currentColor" stroke="none"/>
+</svg>
+<svg viewBox="0 0 24 12" fill="none" aria-hidden="true">
+<rect x="0.8" y="1.2" width="19.4" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2" opacity="0.8"/>
+<rect x="2.4" y="2.8" width="15.2" height="6.4" rx="1.2" fill="currentColor"/>
+<path d="M21.8 4.2V7.8C22.6 7.5 23 6.8 23 6C23 5.2 22.6 4.5 21.8 4.2Z" fill="currentColor" opacity="0.8"/>
+</svg>
+</div>
+</div>
+
+<div class="phone-viewport-box">
+<div class="phone-viewport-inner">
+<iframe
+  id="pulso-iframe"
+  src="https://app-pulso-kappa.vercel.app/demo?tour=1"
+  title="Pulso em modo demonstração"
+  loading="lazy"
+  allow="clipboard-write"
+></iframe>
+
+<div id="phone-fallback" class="phone-fallback" hidden>
+<img
+  src="../assets/images/pulso-inicio.png"
+  width="390"
+  height="844"
+  alt="Captura de tela do Pulso em modo demonstração com a Dra. Helena Prado e a contagem para o próximo plantão."
+>
+<div class="phone-fallback-bar">
+<p>A demonstração interativa não carregou neste navegador.</p>
+<a class="button" href="https://app-pulso-kappa.vercel.app/demo" target="_blank" rel="noopener noreferrer">Abrir demonstração <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+
+<div class="tour-overlay" aria-hidden="true">
+<div id="tour-hotspot" class="tour-hotspot"></div>
+</div>
+</div>
+</div>
+
+<div class="iphone-homebar" aria-hidden="true">
+<span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="phone-status-note">
+<span id="phone-status-text">Carregando demonstração ao vivo...</span>
+<button type="button" id="btn-toggle-preview" class="link-inline" aria-pressed="false">Ver prévia estática</button>
+</div>
+</div>
+
+<div class="hero-copy-column">
+<div class="pulso-intro">
+<span class="eyebrow eyebrow-accent">PROJETO EM DESTAQUE · PWA MOBILE-FIRST</span>
+<h1>Pulso</h1>
+<p class="pulso-tagline">App de plantões médicos feito pra minha irmã — pensado pra quem tem TDAH</p>
+<div class="pulso-actions">
+<a class="button" href="https://app-pulso-kappa.vercel.app/demo" target="_blank" rel="noopener noreferrer">Abrir em tela cheia <span aria-hidden="true">↗</span></a>
+<a class="button button-secondary" href="#estudo-de-caso">Ver estudo de caso <span aria-hidden="true">↘</span></a>
+<button type="button" class="button button-ghost" id="btn-rever-tour">Rever tour</button>
+</div>
+<div class="meta pulso-meta">
+<span>Demo: Dra. Helena Prado (pediatria)</span>
+<span>Proporção 390 × 844</span>
+<span>Offline-first</span>
+</div>
+</div>
+
+<aside
+  id="tour-dialog"
+  class="tour-dialog"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="tour-title"
+  aria-describedby="tour-hint"
+  tabindex="-1"
+>
+<div class="tour-dialog-head">
+<span id="tour-step-label" class="tour-step-label">Passo 1 de 5 · Próximo plantão</span>
+<button type="button" id="tour-skip" class="tour-skip">Pular</button>
+</div>
+<h2 id="tour-title">Esta faixa mostra quanto falta pro próximo plantão</h2>
+<p id="tour-hint" class="tour-hint">Na tela inicial, o cartão "Próximo plantão" mostra a contagem regressiva e a linha do tempo de 36 horas.</p>
+<div id="tour-route-wrap" class="tour-route-wrap">
+<button type="button" id="tour-route-btn" class="tour-route-btn">Abrir Início no app</button>
+</div>
+<div class="tour-footer">
+<div id="tour-dots" class="tour-dots" aria-label="Progresso do tour"></div>
+<div class="tour-nav">
+<button type="button" id="tour-prev" class="tour-prev">← Voltar</button>
+<button type="button" id="tour-next" class="tour-next">Próximo →</button>
+</div>
+</div>
+<p class="tour-kbd-tip">Atalhos: ← → para navegar · Esc para pular</p>
+<div id="tour-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</aside>
+</div>
+
+<svg id="tour-connector" class="tour-connector" aria-hidden="true"></svg>
+</div>
+</section>
+
+<div id="estudo-de-caso" class="wrap detail-content case-study">
+<div class="case-study-head">
+<span class="eyebrow eyebrow-accent">ESTUDO DE CASO</span>
+<h2>Do plantão ao código.</h2>
+</div>
+
+<section id="problema" aria-labelledby="titulo-problema">
+<span class="eyebrow">01 / CONTEXTO</span>
+<h2 id="titulo-problema">Problema</h2>
+<div class="case-text">
+<p>Minha irmã é pediatra e vive de plantões: escala fixa (sábado, domingo, segunda e quarta, das 7h às 19h), extras, trocas com colegas e vários locais. Tudo isso ficava espalhado entre WhatsApp, agenda e memória — e, depois de 12 horas de plantão, “lembrar sozinho” não é um plano.</p>
+<p>Ela precisava de um lugar único que <strong>avisasse na hora certa</strong> e mostrasse <strong>quanto ganhou no mês</strong> sem planilha. Como o app é de uso real, com a escala e os ganhos dela, esta página mostra uma <strong>demonstração com dados fictícios</strong>.</p>
+</div>
+</section>
+
+<section id="decisoes" aria-labelledby="titulo-decisoes">
+<span class="eyebrow">02 / PRODUTO &amp; INTERFACE</span>
+<h2 id="titulo-decisoes">Decisões de design</h2>
+<div class="case-text">
+<ul class="case-list">
+<li><strong>Pensado pra TDAH (e pra cabeça cansada).</strong> A tela inicial responde uma pergunta só — “quando é o próximo plantão?” — com uma faixa que enche até a hora de sair. Checklist pré-plantão (carimbo, estetoscópio, crachá) e um post-it do dia que volta no dia seguinte como “passagem de plantão”.</li>
+<li><strong>Cor por aba.</strong> Cada aba tem a sua cor na moldura, pra ela saber onde está sem ler. Um motor de cor garante contraste no claro e no escuro, inclusive na paleta que ela mesma monta.</li>
+<li><strong>Modo discreto.</strong> Os avisos na tela bloqueada não mostram local nem valores — o celular fica em cima da mesa no hospital.</li>
+<li><strong>Fala ou digita.</strong> Dá pra registrar um plantão por voz (“extra amanhã às 7 no Hospital X, mil e quinhentos”) e revisar antes de salvar.</li>
+</ul>
+</div>
+</section>
+
+<section id="arquitetura" aria-labelledby="titulo-arquitetura">
+<span class="eyebrow">03 / ENGENHARIA</span>
+<h2 id="titulo-arquitetura">Arquitetura</h2>
+<div class="case-text">
+<ul class="case-list">
+<li><strong>PWA</strong> em React + TypeScript + Vite, instalada pelo Safari — sem App Store e sem custo.</li>
+<li><strong>Offline primeiro:</strong> os dados vivem no aparelho (IndexedDB com Dexie); o app abre e funciona sem internet.</li>
+<li><strong>Conta e sincronização:</strong> funções serverless na Vercel + MongoDB Atlas + Better Auth, com fila de mudanças offline e “a mais recente vence” entre iPhone e Mac.</li>
+<li><strong>Avisos com o app fechado:</strong> Web Push com chaves VAPID e um agendador externo a cada 5 minutos.</li>
+<li><strong>Demonstração segura:</strong> a demo é isolada em 3 camadas — banco local separado (o real nem chega a ser criado), tudo que fica no navegador com prefixo próprio (trocar a paleta na demo não muda a de quem usa o app) e uma trava central que bloqueia qualquer chamada ao servidor antes de sair. Só este portfólio pode exibir o app num iframe (CSP <code>frame-ancestors</code>), o que também protege o login real de clickjacking.</li>
+</ul>
+</div>
+<figure class="diagram-slot">
+<div class="diagram-frame" tabindex="0" aria-label="Diagrama da arquitetura (role pro lado no celular)">
+<svg class="arch" viewBox="0 0 720 300" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Arquitetura do Pulso</title>
+<desc id="arch-desc">O aparelho guarda os dados com Dexie e funciona offline; quando há internet, sincroniza com funções na Vercel, que salvam no MongoDB Atlas. Um agendador chama a Vercel a cada 5 minutos para mandar avisos por Web Push. No modo demonstração, o app usa um banco separado e nenhuma chamada sai para o servidor.</desc>
+<defs><marker id="arch-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arch-seta"/></marker></defs>
+<rect class="arch-box" x="20" y="30" width="210" height="150" rx="12"/>
+<text class="arch-t" x="125" y="56" text-anchor="middle">Aparelho (iPhone / Mac)</text>
+<text class="arch-s" x="125" y="78" text-anchor="middle">PWA · React + TS + Vite</text>
+<rect class="arch-inner" x="36" y="92" width="178" height="34" rx="8"/>
+<text class="arch-s" x="125" y="114" text-anchor="middle">Dexie · dados offline</text>
+<rect class="arch-inner" x="36" y="134" width="178" height="34" rx="8"/>
+<text class="arch-s" x="125" y="156" text-anchor="middle">Service worker · avisos</text>
+<rect class="arch-box" x="300" y="30" width="170" height="150" rx="12"/>
+<text class="arch-t" x="385" y="56" text-anchor="middle">Vercel (serverless)</text>
+<text class="arch-s" x="385" y="84" text-anchor="middle">Better Auth · login</text>
+<text class="arch-s" x="385" y="106" text-anchor="middle">Sincronização</text>
+<text class="arch-s" x="385" y="128" text-anchor="middle">Web Push</text>
+<text class="arch-s" x="385" y="150" text-anchor="middle">E-mail de senha</text>
+<rect class="arch-box" x="540" y="30" width="160" height="70" rx="12"/>
+<text class="arch-t" x="620" y="60" text-anchor="middle">MongoDB Atlas</text>
+<text class="arch-s" x="620" y="82" text-anchor="middle">contas e dados</text>
+<rect class="arch-box" x="540" y="120" width="160" height="60" rx="12"/>
+<text class="arch-t" x="620" y="146" text-anchor="middle">Agendador</text>
+<text class="arch-s" x="620" y="166" text-anchor="middle">a cada 5 min</text>
+<path class="arch-line" d="M232 100H298" marker-start="url(#arch-seta)" marker-end="url(#arch-seta)"/>
+<text class="arch-m" x="265" y="92" text-anchor="middle">sync</text>
+<path class="arch-line arch-dash" d="M298 150H232" marker-end="url(#arch-seta)"/>
+<text class="arch-m" x="265" y="142" text-anchor="middle">push</text>
+<path class="arch-line" d="M472 65H538" marker-start="url(#arch-seta)" marker-end="url(#arch-seta)"/>
+<path class="arch-line" d="M538 150H472" marker-end="url(#arch-seta)"/>
+<rect class="arch-demo" x="20" y="214" width="210" height="66" rx="12"/>
+<text class="arch-t arch-accent" x="125" y="240" text-anchor="middle">Modo demonstração</text>
+<text class="arch-s" x="125" y="262" text-anchor="middle">banco “pulso-demo”</text>
+<path class="arch-line arch-dash" d="M232 247H280"/>
+<path class="arch-x" d="M284 239l16 16M300 239l-16 16"/>
+<text class="arch-s" x="314" y="244">trava central:</text>
+<text class="arch-s" x="314" y="262">0 chamadas ao servidor</text>
+</svg>
+</div>
+<figcaption>Offline primeiro: o servidor só entra pra sincronizar, logar e mandar avisos. A demo nunca chega nele.</figcaption>
+</figure>
+</section>
+
+<section id="numeros" aria-labelledby="titulo-numeros">
+<span class="eyebrow">04 / MÉTRICAS</span>
+<h2 id="titulo-numeros">Números</h2>
+<div class="numbers-grid">
+<div class="number-slot"><strong class="number-value">289</strong><span>testes automáticos (25 só do modo demonstração)</span></div>
+<div class="number-slot"><strong class="number-value">100%</strong><span>offline depois do primeiro acesso</span></div>
+<div class="number-slot"><strong class="number-value">R$ 0</strong><span>de infraestrutura (planos grátis da Vercel e do MongoDB Atlas)</span></div>
+<div class="number-slot"><strong class="number-value">10 fases</strong><span>entregues entre 5 e 17 de dezembro de 2026</span></div>
+</div>
+</section>
+</div>
+
+<div class="wrap">
+<a class="next" href="o-tirano.html">
+<span>Próximo projeto · O Tirano</span>
+<span aria-hidden="true">↗</span>
+</a>
+</div>
+</main>
+
+<footer>
+<a class="brand" href="../index.html">pedrog.</a>
+<p>Pedro Henrique Santos Garcia<br>Curitiba, Paraná · Design + Computação</p>
+<a href="#conteudo">Voltar ao topo ↑</a>
+</footer>
+</body>
+</html>

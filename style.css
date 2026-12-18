@@ -1275,3 +1275,16 @@ html { color-scheme: dark; }
 /* Trocas de retratos: mantém o espaço da composição existente. */
 .portrait-original img { aspect-ratio: 771 / 1020; object-fit: cover; object-position: 50% 40%; }
 .photo-preview-grid img.portrait-cool, .photo-selection img.portrait-cool { aspect-ratio: 2 / 3; object-fit: cover; object-position: 50% 50%; }
+
+/* Capa do projeto Pulso na vitrine da página inicial. */
+.pulso-cover { height: 420px; background: #101d32; border: 1px solid #30435e; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 36px 56px; overflow: hidden; }
+.pulso-cover-copy { display: flex; flex-direction: column; gap: 12px; color: #f1f5ff; }
+.pulso-cover-copy strong { font-size: 84px; line-height: 1.1; color: #83b5ff; }
+.pulso-cover-copy span:last-child { font-size: 14px; color: #a9c3e8; letter-spacing: 1px; }
+.pulso-cover img { height: 360px; width: auto; border-radius: 26px; border: 4px solid #080d16; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45); transition: transform .4s; }
+.project-link:hover .pulso-cover img { transform: translateY(-6px); }
+@media (max-width: 720px) {
+  .pulso-cover { height: auto; grid-template-columns: 1fr; padding: 28px 24px 0; gap: 22px; text-align: center; justify-items: center; }
+  .pulso-cover-copy strong { font-size: 62px; }
+  .pulso-cover img { height: 320px; border-radius: 22px 22px 0 0; }
+}
