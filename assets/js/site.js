@@ -184,4 +184,32 @@
     toast.classList.add('on');
     setTimeout(() => toast.classList.remove('on'), 1800);
   }));
+
+  /* Testador da fonte Pedro Hand (página fonte-autoral.html). */
+  const fontText = document.getElementById('font-text');
+  const fontSize = document.getElementById('font-size');
+  const fontSizeOut = document.getElementById('font-size-value');
+  if (fontText && fontSize) {
+    fontSize.addEventListener('input', () => {
+      fontText.style.fontSize = fontSize.value + 'px';
+      if (fontSizeOut) fontSizeOut.value = fontSize.value + ' px';
+    });
+  }
+
+  /* Filtro por categoria da Coleção (página colecao.html). */
+  const archiveButtons = [...document.querySelectorAll('[data-archive-filter]')];
+  const archiveSections = [...document.querySelectorAll('[data-archive-section]')];
+  const archiveStatus = document.getElementById('archive-status');
+  if (archiveButtons.length && archiveSections.length) {
+    archiveButtons.forEach((button) => button.addEventListener('click', () => {
+      const category = button.dataset.archiveFilter;
+      archiveButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      archiveSections.forEach((section) => {
+        section.hidden = category !== 'Todas' && section.dataset.archiveSection !== category;
+      });
+      if (archiveStatus) {
+        archiveStatus.textContent = category === 'Todas' ? 'Todas as categorias' : button.textContent;
+      }
+    }));
+  }
 })();
