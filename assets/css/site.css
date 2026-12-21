@@ -329,6 +329,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .photo-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 640px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .photo-grid.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .photo-grid.n2 { max-width: calc((100% - 16px) * 2 / 3 + 16px); grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .photo-grid figure { margin: 0; }
 .photo-grid a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-light); background: var(--paper-2); }
 .photo-grid img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: 50% 25%; transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
