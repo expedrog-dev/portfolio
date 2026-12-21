@@ -3,44 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ara. Projetos de Pedro Henrique Santos Garcia: design, jogos e Ciência da Computação.">
-<meta name="theme-color" content="#080d16">
-<title>Ara — Pedro Garcia</title>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0c10">
+<title>Ara · Estudo de caso · Pedro Garcia</title>
+<meta name="description" content="Ara: organizador pessoal gratuito e offline, com agenda, finanças, saúde e estudos em um PWA para iPhone, iPad e Mac.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/PedroHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=vitrine-20261217">
-<script src="../script.js?v=logiclab-portraits-20260911" defer>
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=2027-1">
+<script src="../assets/js/site.js?v=2027-1" defer></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="header">
-<a class="brand" href="../index.html" aria-label="Pedro Garcia, início">pedro<span>g.</span>
-</a>
-<nav aria-label="Navegação principal">
-<a href="../index.html#projetos">Projetos</a>
-<a href="../colecao.html">Coleção</a>
-<a href="../index.html#sobre">Sobre</a>
-<a class="nav-contact" href="../index.html#contato">Contato <span aria-hidden="true">↗</span>
-</a>
-</nav>
+<a class="skip" href="#estudo-de-caso">Pular para o conteúdo</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pedro Garcia</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="link" href="../index.html#projetos">Projetos</a>
+      <a class="link" href="../index.html#trajetoria">Trajetória</a>
+      <a class="link" href="#contato">Contato</a>
+      <a class="btn btn-line" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
+    </nav>
+  </div>
 </header>
+
 <main id="conteudo">
-<section class="wrap detail-hero">
-<a class="back" href="../index.html#projetos">← Todos os projetos</a><span class="eyebrow">APP PESSOAL · DEMONSTRAÇÃO</span><h1>Ara.<br><span class="hand">Um app para o dia todo.</span></h1><p class="lead">Agenda, mural, finanças, saúde e estudos num app só. Funciona offline, instala no celular como um app e, se a pessoa quiser, sincroniza com uma conta.</p><div class="meta"><span>React · TypeScript · PWA</span><span>Offline primeiro</span><span>Em desenvolvimento</span></div></section>
-<div class="wrap"><div class="ara-shots"><figure><img src="../assets/images/capas/ara-inicio.jpg" width="692" height="1498" alt="Tela inicial do Ara à noite, com a lua, a semana e os cartões de Agenda e Mural." loading="lazy"></figure><figure><img src="../assets/images/capas/ara-estudos.jpg" width="692" height="1498" alt="Aba Estudos do Ara com o cartão do período letivo, trabalhos e provas, e grade da semana." loading="lazy"></figure></div></div>
-<div class="wrap detail-content"><section><span class="eyebrow">A IDEIA</span><h2>Menos apps, menos esquecimento.</h2><p>Cada parte do dia tem seu espaço: lembretes, post-its, gastos do mês, água e treino, matérias e notas. A tela inicial junta o que importa hoje, com uma cena que muda com o horário.</p></section><section><span class="eyebrow">ESTUDOS</span><h2>O semestre tem começo e fim.</h2><p>O Ara pergunta em que etapa a pessoa estuda (escola, faculdade, pós, mestrado ou doutorado) e já sugere o período letivo: o ano inteiro na escola, um semestre nas outras. Ele mostra quanto falta e calcula a nota que ainda precisa para passar.</p></section><section><span class="eyebrow">COMO É FEITO</span><h2>Primeiro no aparelho.</h2><p>Os dados ficam no próprio celular (IndexedDB) e o app funciona sem internet. A conta é opcional e sincroniza com um servidor na Vercel e um banco MongoDB. São mais de 400 testes automáticos.</p><p>As imagens são do app rodando em modo de teste. O código ainda é privado.</p></section></div>
-<div class="wrap">
-<a class="next" href="pulso.html">
-<span>Próximo projeto · Pulso</span>
-<span aria-hidden="true">↗</span>
-</a>
-</div>
+<section class="cs-hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#ara">← Todos os projetos</a>
+    <div class="cs-hero-grid">
+      <div>
+        <div class="cs-title-row">
+          <h1 id="t-hero">Ara</h1>
+          <span class="cs-status">Em evolução</span>
+        </div>
+        <p class="cs-lead">Organizador pessoal gratuito e offline (sem internet): agenda, finanças, saúde e estudos em um app só.</p>
+        <dl class="cs-meta">
+          <div><dt class="eyebrow">Tipo</dt><dd>PWA (app instalado pelo navegador)</dd></div>
+          <div><dt class="eyebrow">Aparelhos</dt><dd>iPhone, iPad e Mac</dd></div>
+          <div><dt class="eyebrow">Stack</dt><dd>React 19 · TypeScript · Vite</dd></div>
+          <div><dt class="eyebrow">Dados</dt><dd>No aparelho, com Dexie</dd></div>
+        </dl>
+      </div>
+      <div class="cs-phones">
+        <figure class="cs-media">
+          <div class="cs-phone-frame"><img src="../assets/images/capas/ara-inicio.jpg" width="508" height="1100" alt="Tela inicial do Ara à noite, com a lua, a semana e os cartões de Agenda e Mural."></div>
+        </figure>
+        <figure class="cs-media">
+          <div class="cs-phone-frame"><img src="../assets/images/capas/ara-estudos.jpg" width="508" height="1100" alt="Aba Estudos do Ara com o cartão do período letivo, trabalhos e provas e a grade da semana."></div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="light" id="estudo-de-caso" aria-labelledby="t-cs">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="t-cs">Menos apps, menos esquecimento</h2><span class="eyebrow">Referência → Decisão → Resultado</span></div>
+    <div class="split cs-body">
+      <nav class="index" aria-label="Seções do estudo de caso">
+        <ol>
+          <li><a href="#referencia"><span>01</span>Referência</a></li>
+          <li><a href="#decisao"><span>02</span>Decisão</a></li>
+          <li><a href="#resultado"><span>03</span>Resultado</a></li>
+          <li><a href="#creditos"><span>04</span>Créditos</a></li>
+        </ol>
+      </nav>
+      <div>
+        <section class="cs-section" id="referencia" aria-labelledby="t-referencia">
+          <p class="eyebrow">Referência</p>
+          <h2 id="t-referencia">Cada parte do dia em um lugar só</h2>
+          <div class="cs-text">
+            <p>Lembretes, post-its, gastos do mês, água e treino, matérias e notas costumam ficar espalhados em apps diferentes. O Ara junta tudo e mostra, na tela inicial, o que importa hoje, com uma cena que muda com o horário.</p>
+          </div>
+        </section>
+        <section class="cs-section" id="decisao" aria-labelledby="t-decisao">
+          <p class="eyebrow">Decisão</p>
+          <h2 id="t-decisao">Primeiro no aparelho</h2>
+          <ul class="cs-list">
+            <li><strong>Offline primeiro</strong>Os dados ficam no próprio aparelho, no IndexedDB (banco do navegador) por meio do Dexie. O app abre e funciona sem internet.</li>
+            <li><strong>Conta opcional</strong>Quem quiser cria uma conta e sincroniza entre aparelhos. A sincronização usa funções na Vercel e um banco MongoDB Atlas.</li>
+            <li><strong>Estudos com começo e fim</strong>O Ara pergunta a etapa de estudo (escola, faculdade, pós, mestrado ou doutorado) e sugere o período letivo. Ele mostra quanto falta e calcula a nota que ainda falta para passar.</li>
+          </ul>
+        </section>
+        <section class="cs-section" id="resultado" aria-labelledby="t-resultado">
+          <p class="eyebrow">Resultado</p>
+          <h2 id="t-resultado">Em uso e em evolução</h2>
+          <div class="cs-text">
+            <p>O app roda como PWA no iPhone, no iPad e no Mac. Os testes automáticos usam Vitest (testes de unidade) e Playwright (testes no navegador).</p>
+            <p>As imagens são do app em modo de teste. O código ainda é privado.</p>
+          </div>
+        </section>
+        <section class="cs-section" id="creditos" aria-labelledby="t-creditos">
+          <p class="eyebrow">Créditos</p>
+          <h2 id="t-creditos">Quem fez o quê</h2>
+          <div class="cs-text">
+            <p>Projeto pessoal do Pedro. O código foi escrito com Claude Code e Antigravity (assistentes de programação com IA), com revisão do Pedro em cada etapa.</p>
+          </div>
+        </section>
+
+        <a class="next-project" href="pulso.html"><span><span class="eyebrow">Próximo projeto</span><br>Pulso</span><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato" aria-labelledby="t-cont">
+  <div class="wrap">
+    <p class="eyebrow">Contato</p>
+    <h2 id="t-cont">Vamos conversar.</h2>
+    <ul class="channels">
+      <li><button class="channel" type="button" data-copy="ex.pedrog@gmail.com">
+        <span class="eyebrow">E-mail · copiar</span>
+        <span class="row"><strong>ex.pedrog@gmail.com</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg></span>
+      </button></li>
+      <li><a class="channel" href="https://www.linkedin.com/in/expedrogdev" rel="noopener">
+        <span class="eyebrow">LinkedIn</span>
+        <span class="row"><strong>in/expedrogdev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="https://github.com/expedrog-dev" rel="noopener">
+        <span class="eyebrow">GitHub</span>
+        <span class="row"><strong>expedrog-dev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Em breve">
+        <span class="eyebrow">Currículo · PDF</span>
+        <span class="row"><strong data-cv-label>Baixar</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3v9M5 8l4 4 4-4M3 15h12"/></svg></span>
+      </a></li>
+    </ul>
+    <div class="foot">
+      <span>Pedro Garcia · Curitiba, PR</span>
+      <nav aria-label="Outras páginas"><a href="../colecao.html">Coleção</a><a href="../certificados.html">Certificados</a></nav>
+    </div>
+  </div>
+</section>
 </main>
-<footer>
-<a class="brand" href="../index.html">pedrog.</a>
-<p>Pedro Henrique Santos Garcia<br>Curitiba, Paraná · Design + Computação</p>
-<a href="#conteudo">Voltar ao topo ↑</a>
-</footer>
+<div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
