@@ -3,184 +3,259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aprender, criar, fazer acontecer. Projetos de Pedro Henrique Santos Garcia: design, jogos e Ciência da Computação.">
-<meta name="theme-color" content="#080d16">
-<title>Aprender, criar, fazer acontecer — Pedro Garcia</title>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0c10">
+<title>Pedro Garcia · Front-end e design de interfaces</title>
+<meta name="description" content="Portfólio de Pedro Garcia: front-end e design de interfaces. Projetos publicados, estudos de caso e contato.">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/PedroHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=vitrine-20261217">
-<script src="script.js?v=logiclab-portraits-20260911" defer>
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=2027-1">
+<script src="assets/js/site.js?v=2027-1" defer></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="header">
-<a class="brand" href="index.html" aria-label="Pedro Garcia, início">pedro<span>g.</span>
-</a>
-<nav aria-label="Navegação principal">
-<a href="index.html#projetos">Projetos</a>
-<a href="colecao.html">Coleção</a>
-<a href="index.html#sobre">Sobre</a>
-<a class="nav-contact" href="index.html#contato">Contato <span aria-hidden="true">↗</span>
-</a>
-</nav>
+<a class="skip" href="#projetos">Pular para os projetos</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pedro Garcia</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="link" href="#projetos">Projetos</a>
+      <a class="link" href="#trajetoria">Trajetória</a>
+      <a class="link" href="#contato">Contato</a>
+      <a class="btn btn-line" href="assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
+    </nav>
+  </div>
 </header>
-<main id="conteudo">
-<section class="hero wrap">
-<div class="eyebrow">
-<span class="dot">
-</span> PEDRO HENRIQUE SANTOS GARCIA</div>
-<h1>Aprender.<br>Criar.<br>
-<span class="hand">Fazer acontecer.</span>
-</h1>
-<div class="hero-bottom">
-<p>Estudo Ciência da Computação na PUCPR e transformo o que aprendo em apps, jogos, sites e letras.</p>
-<a class="button" href="#projetos">Explore meus projetos <span aria-hidden="true">↘</span>
-</a>
-</div>
-<div class="hero-note">Uma ideia de cada vez.<br>Com a minha própria letra.</div>
-<div class="hero-index">DESIGN · TECNOLOGIA · CURIOSIDADE</div>
+
+<main>
+<section class="hero" id="topo" aria-labelledby="nome">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="wrap hero-main">
+    <p class="eyebrow">Ciência da Computação · PUCPR · Curitiba</p>
+    <h1 id="nome">Pedro Garcia</h1>
+    <p class="role">Front-end <span>e</span> <b>design de interfaces</b></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#projetos">Ver projetos
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
+      <a class="btn btn-line" href="assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Baixar currículo (PDF)</span></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="facts">
+      <li><span class="eyebrow">Front-end</span><p>HTML · CSS · JavaScript · React · TypeScript</p></li>
+      <li><span class="eyebrow">Design</span><p>Interface · Tipografia · Identidade visual</p></li>
+      <li><span class="eyebrow">Publicados</span><p>10 projetos, 2 para clientes</p></li>
+    </ul>
+  </div>
 </section>
-<section id="projetos" class="wrap section">
-<div class="section-heading">
-<div>
-<span class="eyebrow">01 / PROJETOS SELECIONADOS</span>
-<h2>Da ideia à prática.</h2>
-</div>
-<p>Coisas que nascem<br>do que eu aprendo.</p>
-</div>
-<div class="bento">
-<a class="tile wide tall" href="projetos/pulso.html" style="--c:#3d6bff"><div class="vis"><img src="assets/images/pulso-inicio.png" alt="Tela inicial do Pulso em modo demonstração" loading="lazy"></div><div class="txt"><small>Destaque · PWA · demo ao vivo</small><h3>Pulso</h3><p>App de plantões médicos feito pra minha irmã, pensado pra quem tem TDAH. Dá pra testar no navegador.</p></div></a>
-<a class="tile tall" href="https://expedro-dev.itch.io/o-tirano" style="--c:#b5482a" target="_blank" rel="noopener"><div class="vis"><img src="assets/images/tirano-mapa.png" alt="Mapa em pixel art de O Tirano" loading="lazy"></div><div class="txt"><small>Jogo narrativo 2D · Construct 3</small><h3>O Tirano <span aria-hidden="true">↗</span></h3><p>De Édipo Rei a um mundo para explorar. Jogável no itch.io.</p></div></a>
-<a class="tile" href="https://teosdoces.com.br" style="--c:#c2577a" target="_blank" rel="noopener"><div class="vis"><img src="assets/images/capas/teos.jpg" alt="Página inicial do site da Teo&#x27;s Doces" loading="lazy"></div><div class="txt"><small>Loja online · cliente real</small><h3>Teo&#x27;s Doces <span aria-hidden="true">↗</span></h3><p>Cardápio, sacola e pedidos pelo WhatsApp de uma confeitaria em Dourados.</p></div></a>
-<a class="tile" href="https://peoniadecor.pages.dev" style="--c:#b8913f" target="_blank" rel="noopener"><div class="vis"><img src="assets/images/capas/peonia.jpg" alt="Página inicial do site da Peônia Decor" loading="lazy"></div><div class="txt"><small>Site institucional · cliente real</small><h3>Peônia Decor <span aria-hidden="true">↗</span></h3><p>Portfólio de decoração de Natal em São Paulo, com pedido de orçamento.</p></div></a>
-<a class="tile" href="https://expedrog-dev.github.io/LogicLab/" style="--c:#c0264f" target="_blank" rel="noopener"><div class="vis"><img src="assets/images/capas/logiclab.jpg" alt="Página inicial do LogicLab" loading="lazy"></div><div class="txt"><small>Lógica · com a Gaby</small><h3>LogicLab <span aria-hidden="true">↗</span></h3><p>Conectivos, tradução e tabelas-verdade em um laboratório interativo.</p></div></a>
-<a class="tile" href="https://languagehub-kappa.vercel.app/" style="--c:#d9766a" target="_blank" rel="noopener"><div class="vis"><img src="assets/images/capas/languagehub.jpg" alt="Página inicial do LanguageHub" loading="lazy"></div><div class="txt"><small>Caderno de inglês · contas</small><h3>LanguageHub <span aria-hidden="true">↗</span></h3><p>Flashcards com revisão espaçada, quizzes, áudio, vídeo e ranking.</p></div></a>
-<a class="tile" href="https://expedrog-dev.github.io/tronco-vet/" style="--c:#4b6b3a" target="_blank" rel="noopener"><div class="vis"><img src="assets/images/capas/tronco-vet.jpg" alt="Maquete 3D do Tronco Vet+" loading="lazy"></div><div class="txt"><small>Maquete 3D · com a Mariane</small><h3>Tronco Vet+ <span aria-hidden="true">↗</span></h3><p>Tronco de contenção veterinária para girar, abrir e testar no navegador.</p></div></a>
-<a class="tile" href="https://expedrog-dev.github.io/travessia-inteligente/" style="--c:#2b6cb0" target="_blank" rel="noopener"><div class="vis"><img src="assets/images/capas/travessia.jpg" alt="Página do projeto Travessia Inteligente" loading="lazy"></div><div class="txt"><small>Smart City · ESP32</small><h3>Travessia Inteligente <span aria-hidden="true">↗</span></h3><p>Faixa de pedestre que reage com luz, som e semáforo. Simulada no Wokwi, em grupo.</p></div></a>
-<a class="tile wide" href="projetos/fonte-autoral.html" style="--c:#6a5acd"><div class="vis"><img src="assets/images/pedro-hand-glifos.png" alt="Glifos da fonte Pedro Hand" loading="lazy"></div><div class="txt"><small>Tipografia autoral</small><h3>Pedro Hand</h3><p>Minha caligrafia virou uma fonte de verdade.</p></div></a>
-<a class="tile" href="projetos/ara.html" style="--c:#9a8670"><div class="vis"><img src="assets/images/capas/ara-inicio.jpg" alt="Tela inicial do app Ara" loading="lazy"></div><div class="txt"><small>App pessoal · demonstração</small><h3>Ara</h3><p>Agenda, finanças, saúde e estudos num app só, que funciona offline.</p></div></a>
-</div>
-<a class="portfolio-row" href="projetos/portfolio-web.html">
-<span class="eyebrow">HTML / CSS / JAVASCRIPT</span>
-<strong>Este site também é um projeto.</strong>
-<span aria-hidden="true">↗</span>
-</a>
+
+<section class="light" id="projetos" aria-labelledby="t-proj">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="t-proj">Projetos</h2><span class="eyebrow">05 destaques · 05 outros</span></div>
+    <div class="split">
+      <nav class="index" aria-label="Destaques">
+        <ol>
+          <li><a href="#pulso"><span>01</span>Pulso</a></li>
+          <li><a href="#languagehub"><span>02</span>LanguageHub</a></li>
+          <li><a href="#teos"><span>03</span>Teo's Doces</a></li>
+          <li><a href="#tirano"><span>04</span>O Tirano</a></li>
+          <li><a href="#ara"><span>05</span>Ara</a></li>
+        </ol>
+      </nav>
+      <div>
+        <article class="project" id="pulso" aria-labelledby="t-pulso">
+          <a class="stage-link" href="projetos/pulso.html" tabindex="-1" aria-hidden="true">
+            <figure class="stage">
+              <span class="tag eyebrow">PWA · iPhone</span>
+              <div class="phone"><video muted playsinline loop preload="none" poster="assets/images/pulso-inicio.png" data-src=""></video></div>
+            </figure>
+          </a>
+          <div>
+            <div class="p-head"><h3 id="t-pulso">Pulso</h3><span class="status live">No ar</span></div>
+            <p class="p-desc">App de plantões médicos para uma pediatra: próximo plantão, aviso na hora de sair e ganhos do mês. Funciona sem internet.</p>
+            <ul class="tags" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>PWA</li><li>Vercel</li><li>MongoDB</li></ul>
+            <ol class="rdr" aria-label="Resumo do estudo de caso">
+              <li><h4>Referência</h4><p>Escala fixa, extras e trocas espalhados entre WhatsApp, agenda e memória.</p></li>
+              <li><h4>Decisão</h4><p>Uma tela inicial com uma única resposta: quando é o próximo plantão.</p></li>
+              <li><h4>Resultado</h4><p>Publicado, offline primeiro, com modo demonstração e tour guiado.</p></li>
+            </ol>
+            <div class="p-links">
+              <a class="btn btn-primary" href="projetos/pulso.html">Estudo de caso e demonstração</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="languagehub" aria-labelledby="t-lh">
+          <figure class="stage wine">
+            <span class="tag eyebrow">Web · em grupo</span>
+            <div class="screen"><video muted playsinline loop preload="none" poster="assets/images/capas/languagehub.jpg" data-src=""></video></div>
+          </figure>
+          <div>
+            <div class="p-head"><h3 id="t-lh">LanguageHub</h3><span class="status live">No ar</span></div>
+            <p class="p-desc">Plataforma de revisão de inglês com flashcards, revisão espaçada, quizzes, contas e progresso salvo.</p>
+            <ul class="tags" aria-label="Tecnologias"><li>Design de interface</li><li>Vercel</li><li>MongoDB</li></ul>
+            <div class="p-links"><a class="btn btn-primary" href="https://languagehub-kappa.vercel.app/" rel="noopener">Abrir o site</a></div>
+            <p class="credit">Grupo: Giovanna, Christian, Ashley, Otávio e Pedro. Minha parte: planejamento e desenvolvimento de todo o design.</p>
+          </div>
+        </article>
+
+        <article class="project" id="teos" aria-labelledby="t-teos">
+          <figure class="stage ink">
+            <span class="tag eyebrow">Loja online · cliente</span>
+            <div class="screen"><video muted playsinline loop preload="none" poster="assets/images/capas/teos.jpg" data-src=""></video></div>
+          </figure>
+          <div>
+            <div class="p-head"><h3 id="t-teos">Teo's Doces</h3><span class="status live">No ar</span></div>
+            <p class="p-desc">Cardápio, sacola e pedido pelo WhatsApp para uma confeitaria, com área de administrador e integração com o Google Planilhas.</p>
+            <ul class="tags" aria-label="Tecnologias"><li>Next.js</li><li>Supabase</li><li>Netlify</li></ul>
+            <div class="p-links"><a class="btn btn-primary" href="https://teosdoces.com.br" rel="noopener">Abrir o site</a></div>
+          </div>
+        </article>
+
+        <article class="project" id="tirano" aria-labelledby="t-tirano">
+          <figure class="stage">
+            <span class="tag eyebrow">Jogo 2D · Construct 3</span>
+            <div class="screen"><video muted playsinline loop preload="none" poster="assets/images/tirano-tebas.png" data-src=""></video></div>
+          </figure>
+          <div>
+            <div class="p-head"><h3 id="t-tirano">O Tirano</h3><span class="status live">Publicado</span></div>
+            <p class="p-desc">Jogo narrativo em pixel art inspirado em Édipo Rei, com investigação e escolhas.</p>
+            <ul class="tags" aria-label="Tecnologias"><li>Construct 3</li><li>Game design</li><li>itch.io</li></ul>
+            <div class="p-links"><a class="btn btn-primary" href="https://expedro-dev.itch.io/o-tirano" rel="noopener">Jogar no itch.io</a></div>
+            <p class="credit">Programação e direção: Pedro. Mapas: Maria.</p>
+          </div>
+        </article>
+
+        <article class="project" id="ara" aria-labelledby="t-ara">
+          <figure class="stage wine">
+            <span class="tag eyebrow">PWA · iPhone, iPad e Mac</span>
+            <div class="phone"><video muted playsinline loop preload="none" poster="assets/images/capas/ara-inicio.jpg" data-src=""></video></div>
+          </figure>
+          <div>
+            <div class="p-head"><h3 id="t-ara">Ara</h3><span class="status">Em evolução</span></div>
+            <p class="p-desc">Organizador pessoal gratuito e offline: agenda, finanças, saúde e estudos em um app instalado pelo navegador.</p>
+            <ul class="tags" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>PWA</li></ul>
+            <div class="p-links"><a class="btn btn-primary" href="projetos/ara.html">Ver demonstração</a></div>
+          </div>
+        </article>
+
+        <div class="others">
+          <h3>Outros projetos</h3>
+          <ul class="rows">
+            <li><a href="https://expedrog-dev.github.io/LogicLab/" rel="noopener"><strong>LogicLab</strong><span class="kind">Laboratório interativo de lógica · com a Gaby</span><span class="go">Abrir ↗</span></a></li>
+            <li><a href="https://expedrog-dev.github.io/travessia-inteligente/" rel="noopener"><strong>Travessia Inteligente</strong><span class="kind">Faixa de pedestre com ESP32, simulada no Wokwi · em grupo</span><span class="go">Abrir ↗</span></a></li>
+            <li><a href="projetos/fonte-autoral.html"><strong>Pedro Hand</strong><span class="kind">Fonte digital criada a partir da minha caligrafia</span><span class="go">Abrir ↗</span></a></li>
+            <li><a href="https://expedrog-dev.github.io/tronco-vet/" rel="noopener"><strong>Tronco Vet+</strong><span class="kind">Maquete 3D interativa · com a Mariane</span><span class="go">Abrir ↗</span></a></li>
+            <li><a href="https://peoniadecor.pages.dev" rel="noopener"><strong>Peônia Decor</strong><span class="kind">Site institucional de decoração de Natal · cliente</span><span class="go">Abrir ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
-<section class="collection-band">
-<div class="wrap collection-layout">
-<div>
-<span class="eyebrow">02 / COLEÇÃO DE CRIAÇÕES</span>
-<h2>O aprendizado<br>também acontece<br>
-<span class="hand">fora da tela.</span>
-</h2>
-<p>Na robótica, uma ideia precisa funcionar no mundo real. Meu percurso no TechBot / My Robot School reúne aproximadamente 45 projetos de automação e IoT.</p>
-<a class="button light" href="colecao.html">Explore fotografia, tipografia e robótica ↗</a>
-</div>
-<div class="collection-number">
-<strong>≈45</strong>
-<span>PROJETOS DE ROBÓTICA</span>
-<p>Experimentar. Montar.<br>Programar. Tentar de novo.</p>
-</div>
-</div>
+
+<section class="journey" id="trajetoria" aria-labelledby="t-traj">
+  <span id="sobre"></span>
+  <div class="wrap">
+    <div class="sec-head"><h2 id="t-traj">Trajetória</h2><span class="eyebrow">De 2021 a hoje</span></div>
+    <div class="tablist" role="tablist" aria-label="Trajetória">
+      <button class="tab" role="tab" id="tab-historia" aria-controls="painel-historia" aria-selected="true">Minha história</button>
+      <button class="tab" role="tab" id="tab-linha" aria-controls="painel-linha" aria-selected="false" tabindex="-1">Linha do tempo</button>
+      <button class="tab" role="tab" id="tab-ia" aria-controls="painel-ia" aria-selected="false" tabindex="-1">Como trabalho com IA</button>
+      <button class="tab" role="tab" id="tab-hoje" aria-controls="painel-hoje" aria-selected="false" tabindex="-1">Hoje</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="painel-historia" aria-labelledby="tab-historia" tabindex="0">
+      <div class="panel-grid">
+        <span class="eyebrow">Minha história</span>
+        <div>
+          <p class="lead">Design e código no mesmo projeto, da primeira tela à publicação.</p>
+          <div class="prose">
+            <p>Saí do interior do Mato Grosso do Sul para estudar <strong>Ciência da Computação na PUCPR</strong>, em Curitiba. Antes da faculdade, passei pela <strong>robótica</strong> (cerca de 45 projetos de automação e IoT) e pelo <strong>design gráfico</strong>.</p>
+            <p>Hoje junto as duas coisas: desenho a interface e construo o que faz ela funcionar, em projetos pessoais, de faculdade e para clientes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="painel-linha" aria-labelledby="tab-linha" tabindex="0" hidden>
+      <div class="panel-grid">
+        <span class="eyebrow">Linha do tempo</span>
+        <div>
+          <ol class="timeline">
+            <li><time>2021–2022</time><div><strong>Robótica e IoT</strong><p>TechBot / My Robot School · 90 h · cerca de 45 projetos.</p></div></li>
+            <li><time>2023</time><div><strong>New Office Completo</strong><p>CIA Cursos · 144 h.</p></div></li>
+            <li><time>2024</time><div><strong>Design Gráfico</strong><p>CIA Cursos · 100 h · Photoshop, Illustrator e CorelDRAW. Participação na OBA.</p></div></li>
+            <li><time>2026</time><div><strong>Ciência da Computação · PUCPR</strong><p>Python 3 Mundo 1 (40 h) e Centro Acadêmico.</p></div></li>
+            <li><time>Out 2026</time><div><strong>Primeiro cliente</strong><p>Site da Teo's Doces, como desenvolvedor web freelance.</p></div></li>
+            <li><time>Dez 2026</time><div><strong>Pulso e LanguageHub publicados</strong><p>App de plantões e plataforma de inglês em grupo.</p></div></li>
+          </ol>
+          <a class="text-link" href="certificados.html">Formação e certificados ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="painel-ia" aria-labelledby="tab-ia" tabindex="0" hidden>
+      <div class="panel-grid">
+        <span class="eyebrow">Como trabalho com IA</span>
+        <div>
+          <p class="lead">A IA escreve parte do código. As decisões e a revisão são minhas.</p>
+          <ol class="steps">
+            <li><strong>Defino</strong><p>Problema, telas, tipografia, cores e regras do produto, antes de qualquer código.</p></li>
+            <li><strong>Construo em fases</strong><p>Com Claude Code e Google Antigravity, em etapas pequenas e com plano escrito.</p></li>
+            <li><strong>Reviso e testo</strong><p>Leio cada mudança, testo no iPhone e no Mac e mantenho testes automáticos.</p></li>
+            <li><strong>Publico e mantenho</strong><p>Coloco no ar, acompanho o uso real e ajusto.</p></li>
+          </ol>
+          <p class="note">Projetos feitos assim: Pulso, Ara e este portfólio.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="painel-hoje" aria-labelledby="tab-hoje" tabindex="0" hidden>
+      <div class="panel-grid">
+        <span class="eyebrow">Hoje</span>
+        <ul class="now">
+          <li><span class="eyebrow">Faculdade</span><p>Ciência da Computação na PUCPR e Centro Acadêmico do curso.</p></li>
+          <li><span class="eyebrow">Trabalho</span><p>Desenvolvedor web freelance desde outubro de 2026.</p></li>
+          <li><span class="eyebrow">Em construção</span><p>Ara: testes finais no iPhone e no iPad.</p></li>
+          <li><span class="eyebrow">Estudando</span><p>Linguagem C e inglês.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
-<section class="wrap section photography-preview"><div class="section-heading"><div><span class="eyebrow">FOTOGRAFIA</span><h2>Pessoas, luz e histórias.</h2></div><a class="button" href="colecao.html#fotografia">Explorar a coleção ↗</a></div><p>Fotografar pessoas é uma das formas que encontrei de explorar expressão, composição e cor.</p><div class="photo-preview-grid"><figure><a href="colecao.html#fotografia" aria-label="Ver a coleção de fotografia"><img src="assets/images/fotografia/retrato-brasil-carro.png" width="854" height="1280" alt="Retrato de modelo no carro, com blusa verde e amarela do Brasil e bolsa branca." loading="lazy"></a></figure><figure><a href="colecao.html#fotografia" aria-label="Ver a coleção de fotografia"><img src="assets/images/fotografia/retrato-oculos-final.png" width="854" height="1280" alt="Retrato de modelo com óculos brancos e camiseta do Brasil, iluminada por flash." loading="lazy"></a></figure><figure><a href="colecao.html#fotografia" aria-label="Ver a coleção de fotografia"><img src="assets/images/fotografia/retrato-fundo-frio.jpg" width="1600" height="2242" class="portrait-cool" alt="Retrato de corpo inteiro de modelo com top marrom diante de um fundo cinza-esverdeado." loading="lazy"></a></figure></div></section>
-<section id="sobre" class="wrap section about">
-<div class="about-intro">
-<div>
-<span class="eyebrow">03 / QUEM ESTÁ POR TRÁS</span>
-<h2>Oi, eu sou<br>
-<span class="hand">o Pedro.</span>
-</h2>
-<p class="location">MATO GROSSO DO SUL <span>→</span> CURITIBA</p>
-</div>
-<figure class="portrait-original"><img src="assets/images/pedro-retrato.png" alt="Pedro sorrindo, de blazer azul e camisa branca, diante de um fundo escuro." width="1179" height="1227" loading="lazy"></figure>
-</div>
-<div class="about-copy">
-<p class="lead">Tenho 17 anos e me mudei do Mato Grosso do Sul para Curitiba para estudar Ciência da Computação na PUCPR.</p>
-<p>Gosto de aproximar tecnologia, design e comunicação. Minha formação passa por design gráfico e robótica; fotografia e edição também fazem parte dos meus interesses.</p>
-<p>Desde criança, aprendo sobre vendas e administração acompanhando meus pais. Recentemente, entrei no Centro Acadêmico de Ciência da Computação e estou começando essa participação.</p>
-<p>Tenho familiaridade com iOS e macOS e um forte interesse pelo ecossistema Apple. O que conecta esses interesses é a vontade de entender como as coisas funcionam — e criar com o que aprendo.</p>
-<p>Quero desenvolver meus próprios aplicativos. Busco na Apple Developer Academy orientação e um ambiente de aprendizado para aproximar meu interesse por design e programação de projetos que eu possa colocar em prática.</p>
-<blockquote class="hand">Não espero estar pronto<br>para começar.</blockquote>
-</div>
+
+<section class="contact" id="contato" aria-labelledby="t-cont">
+  <div class="wrap">
+    <p class="eyebrow">Contato</p>
+    <h2 id="t-cont">Vamos conversar.</h2>
+    <ul class="channels">
+      <li><button class="channel" type="button" data-copy="ex.pedrog@gmail.com">
+        <span class="eyebrow">E-mail · copiar</span>
+        <span class="row"><strong>ex.pedrog@gmail.com</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg></span>
+      </button></li>
+      <li><a class="channel" href="https://www.linkedin.com/in/expedrogdev" rel="noopener">
+        <span class="eyebrow">LinkedIn</span>
+        <span class="row"><strong>in/expedrogdev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="https://github.com/expedrog-dev" rel="noopener">
+        <span class="eyebrow">GitHub</span>
+        <span class="row"><strong>expedrog-dev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Em breve">
+        <span class="eyebrow">Currículo · PDF</span>
+        <span class="row"><strong data-cv-label>Baixar</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3v9M5 8l4 4 4-4M3 15h12"/></svg></span>
+      </a></li>
+    </ul>
+    <div class="foot">
+      <span>Pedro Garcia · Curitiba, PR</span>
+      <nav aria-label="Outras páginas"><a href="colecao.html">Coleção</a><a href="certificados.html">Certificados</a></nav>
+    </div>
+  </div>
 </section>
-<section class="wrap section trajectory">
-<span class="eyebrow">04 / TRAJETÓRIA & FORMAÇÃO</span>
-<h2>Cada aprendizado abre um caminho.</h2>
-<ol class="timeline">
-<li><span>2021–2022</span><h3>Robótica · TechBot</h3><p>Primeiros projetos com montagem, eletrônica e lógica.</p></li>
-<li><span>2023</span><h3>Computação</h3><p>New Office Completo · ferramentas digitais.</p></li>
-<li><span>2024</span><h3>Design & curiosidade</h3><p>Formação em Design Gráfico e participação na OBA.</p></li>
-<li><span>2026</span><h3>Ciência da Computação</h3><p>PUCPR, Python Mundo 1 e projetos autorais.</p></li>
-</ol>
-<div class="courses">
-<article>
-<span>CURSANDO</span>
-<h3>Ciência da Computação</h3>
-<p>PUCPR · Curitiba</p>
-</article>
-<article>
-<span>FORMAÇÃO</span>
-<h3>Design Gráfico</h3>
-<p>CIA Cursos · 100 horas · Photoshop, Illustrator, CorelDRAW e Projeto Design.</p>
-</article>
-<article>
-<span>FORMAÇÃO</span>
-<h3>TechBot / Robótica</h3>
-<p>My Robot School · 90 horas · 2021–2022.</p>
-</article>
-<article>
-<span>FORMAÇÃO</span>
-<h3>New Office Completo</h3>
-<p>CIA Cursos · 144 horas · Windows 10, Office 2016, digitação e computação em nuvem.</p>
-</article>
-<article>
-<span>MÓDULO CONCLUÍDO</span>
-<h3>Python</h3>
-<p>Curso em Vídeo · Python 3 — Mundo 1 · 40 horas · 2026.</p>
-</article>
-<article>
-<span>PARTICIPAÇÃO</span>
-<h3>Centro Acadêmico</h3>
-<p>Ciência da Computação · participação recente.</p>
-</article>
-</div>
-<a class="text-link" href="certificados.html">Formação e certificados ↗</a>
-</section>
-<section class="wrap section toolkit">
-<span class="eyebrow">05 / REPERTÓRIO EM CONSTRUÇÃO</span>
-<h2>Ferramentas para tirar ideias do papel.</h2>
-<div class="tags">
-<span>Construct 3</span>
-<span>Photoshop</span>
-<span>Illustrator</span>
-<span>CorelDRAW</span>
-<span>Canva Pro</span>
-<span>Robótica & IoT</span>
-<span>Fotografia & edição</span>
-<span>HTML / CSS / JavaScript</span>
-<span>Python · fundamentos</span>
-<span>iOS & macOS</span>
-</div>
-</section>
-<section id="contato" class="contact">
-<div class="wrap">
-<span class="eyebrow">06 / VAMOS CONVERSAR</span>
-<h2>A próxima ideia<br>começa com uma <span class="hand">conversa.</span>
-</h2>
-<div data-contact>
-<a class="button" href="mailto:ex.pedrog@gmail.com">ex.pedrog@gmail.com ↗</a>
-<a class="button" href="https://github.com/expedrog-dev">GitHub ↗</a>
-</div>
-</div>
-</section>
-<div class="wrap"><details class="ai-disclosure"><summary>Uso de inteligência artificial</summary><p>Usei o ChatGPT, da OpenAI, para apoiar a organização e a revisão dos textos. A implementação e os ajustes deste site em HTML, CSS e JavaScript tiveram auxílio do Codex, da OpenAI. Em O Tirano, usei o ChatGPT como apoio à programação em blocos no Construct 3. As fotografias publicadas são registros originais, sem geração ou alteração por IA. Os mapas do jogo foram desenhados pela Maria.</p></details></div>
 </main>
-<footer>
-<a class="brand" href="index.html">pedrog.</a>
-<p>Pedro Henrique Santos Garcia<br>Curitiba, Paraná · Design + Computação</p>
-<a href="#conteudo">Voltar ao topo ↑</a>
-</footer>
+<div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
