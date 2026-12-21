@@ -3,43 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="LogicLab. Projetos de Pedro Henrique Santos Garcia: design, jogos e Ciência da Computação.">
-<meta name="theme-color" content="#080d16">
-<title>LogicLab — Pedro Garcia</title>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0c10">
+<title>LogicLab · Projeto · Pedro Garcia</title>
+<meta name="description" content="LogicLab: laboratório interativo de lógica proposicional criado por Pedro e Gaby.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/PedroHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=vitrine-20261217">
-<script src="../script.js?v=logiclab-portraits-20260911" defer>
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=2027-1">
+<script src="../assets/js/site.js?v=2027-1" defer></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="header">
-<a class="brand" href="../index.html" aria-label="Pedro Garcia, início">pedro<span>g.</span>
-</a>
-<nav aria-label="Navegação principal">
-<a href="../index.html#projetos">Projetos</a>
-<a href="../colecao.html">Coleção</a>
-<a href="../index.html#sobre">Sobre</a>
-<a class="nav-contact" href="../index.html#contato">Contato <span aria-hidden="true">↗</span>
-</a>
-</nav>
+<a class="skip" href="#estudo-de-caso">Pular para o conteúdo</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pedro Garcia</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="link" href="../index.html#projetos">Projetos</a>
+      <a class="link" href="../index.html#trajetoria">Trajetória</a>
+      <a class="link" href="#contato">Contato</a>
+      <a class="btn btn-line" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
+    </nav>
+  </div>
 </header>
+
 <main id="conteudo">
-<section class="wrap detail-hero">
-<a class="back" href="../index.html#projetos">← Todos os projetos</a><span class="eyebrow">03 / APRENDIZADO INTERATIVO</span><h1>LogicLab.<br>Aprender experimentando.</h1><p class="lead">Um laboratório de lógica proposicional criado por Pedro e Gaby. Conectivos, tradução e tabelas-verdade se tornam desafios para praticar o conteúdo da faculdade.</p><div class="meta"><span>Pedro & Gaby · Coautoria</span><span>HTML · CSS · JavaScript</span><span>31 questões</span></div><p><a class="button" href="../logiclab/">Experimentar o LogicLab ↗</a></p></section>
-<div class="wrap detail-content"><section><span class="eyebrow">A EXPERIÊNCIA</span><h2>Uma hipótese de cada vez.</h2><p>Escolha uma categoria e um nível de dificuldade. O quiz monta uma rodada de até dez perguntas, com alternativas embaralhadas, feedback imediato e um resultado com percentual de acertos.</p><p>A tabela-verdade interativa permite preencher cada linha e conferir o resultado. As correções mostram a resposta esperada para ajudar a continuar aprendendo.</p></section><section><span class="eyebrow">PROCESSO E COLABORAÇÃO</span><h2>Do estudo à prática.</h2><p>O LogicLab nasceu do estudo de lógica proposicional e tabelas-verdade. O projeto é uma criação em coautoria de Pedro e Gaby (Gabryella Cortes).</p><p>Esta versão preserva o banco de questões e a base funcional do projeto compartilhado pela Gaby. A interface foi reorganizada como um laboratório digital, com cartões de categorias, seleção de dificuldade, feedback por resposta e detalhes na fonte autoral Pedro Hand.</p><p><a href="https://github.com/expedrog-dev/portfolio/tree/main/logiclab">Código desta versão no GitHub de Pedro ↗</a></p></section><section><span class="eyebrow">DESENVOLVIMENTO</span><h2>Clareza em cada interação.</h2><p>O código inclui proteção contra pontuação duplicada por cliques repetidos, validação de campos vazios na tabela, foco por teclado e redução de animações conforme a preferência do dispositivo.</p><p>ChatGPT / Codex auxiliaram no redesign, na revisão do código, na acessibilidade e nos testes desta versão. Os créditos de coautoria da Gaby foram preservados.</p></section></div>
-<div class="wrap">
-<a class="next" href="portfolio-web.html">
-<span>Próximo projeto · Portfólio web</span>
-<span aria-hidden="true">↗</span>
-</a>
-</div>
+<section class="cs-hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projetos">← Todos os projetos</a>
+    <div class="cs-hero-grid">
+      <div>
+        <div class="cs-title-row">
+          <h1 id="t-hero">LogicLab</h1>
+          <span class="cs-status live">No ar</span>
+        </div>
+        <p class="cs-lead">Laboratório de lógica proposicional: conectivos, tradução e tabelas-verdade viram desafios para praticar o conteúdo da faculdade.</p>
+        <div class="cs-actions"><a class="btn btn-primary" href="../logiclab/">Experimentar o LogicLab</a></div>
+        <dl class="cs-meta">
+          <div><dt class="eyebrow">Autoria</dt><dd>Pedro e Gaby</dd></div>
+          <div><dt class="eyebrow">Stack</dt><dd>HTML · CSS · JavaScript</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="light cs-simple-body" id="estudo-de-caso" aria-label="Conteúdo">
+  <div class="wrap">
+        <section class="cs-section" id="experiencia" aria-labelledby="t-experiencia">
+          <p class="eyebrow">A experiência</p>
+          <h2 id="t-experiencia">Uma hipótese de cada vez</h2>
+          <div class="cs-text">
+            <p>Você escolhe uma categoria e um nível. O quiz monta uma rodada de até dez perguntas, com alternativas embaralhadas, resposta imediata e o percentual de acertos no fim.</p>
+            <p>A tabela-verdade interativa deixa preencher cada linha e conferir. As correções mostram a resposta esperada.</p>
+          </div>
+        </section>
+        <section class="cs-section" id="colaboracao" aria-labelledby="t-colaboracao">
+          <p class="eyebrow">Colaboração</p>
+          <h2 id="t-colaboracao">Do estudo à prática</h2>
+          <div class="cs-text">
+            <p>O LogicLab nasceu do estudo de lógica proposicional e é uma criação em coautoria de Pedro e Gaby (Gabryella Cortes).</p>
+            <p>Esta versão preserva o banco de questões e a base do projeto compartilhado pela Gaby. A interface foi reorganizada como um laboratório, com cartões de categoria, escolha de dificuldade e retorno a cada resposta.</p>
+          </div>
+        </section>
+        <section class="cs-section" id="desenvolvimento" aria-labelledby="t-desenvolvimento">
+          <p class="eyebrow">Desenvolvimento</p>
+          <h2 id="t-desenvolvimento">Clareza em cada interação</h2>
+          <div class="cs-text">
+            <p>O código evita pontuação duplicada em cliques repetidos, valida campos vazios na tabela, funciona pelo teclado e reduz animações quando o aparelho pede menos movimento.</p>
+            <p><a href="https://github.com/expedrog-dev/portfolio/tree/main/logiclab" rel="noopener">Código desta versão no GitHub ↗</a></p>
+          </div>
+        </section>
+
+        <a class="next-project" href="portfolio-web.html"><span><span class="eyebrow">Próximo projeto</span><br>Portfólio web</span><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="contact" id="contato" aria-labelledby="t-cont">
+  <div class="wrap">
+    <p class="eyebrow">Contato</p>
+    <h2 id="t-cont">Vamos conversar.</h2>
+    <ul class="channels">
+      <li><button class="channel" type="button" data-copy="ex.pedrog@gmail.com">
+        <span class="eyebrow">E-mail · copiar</span>
+        <span class="row"><strong>ex.pedrog@gmail.com</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg></span>
+      </button></li>
+      <li><a class="channel" href="https://www.linkedin.com/in/expedrogdev" rel="noopener">
+        <span class="eyebrow">LinkedIn</span>
+        <span class="row"><strong>in/expedrogdev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="https://github.com/expedrog-dev" rel="noopener">
+        <span class="eyebrow">GitHub</span>
+        <span class="row"><strong>expedrog-dev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Em breve">
+        <span class="eyebrow">Currículo · PDF</span>
+        <span class="row"><strong data-cv-label>Baixar</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3v9M5 8l4 4 4-4M3 15h12"/></svg></span>
+      </a></li>
+    </ul>
+    <div class="foot">
+      <span>Pedro Garcia · Curitiba, PR</span>
+      <nav aria-label="Outras páginas"><a href="../colecao.html">Coleção</a><a href="../certificados.html">Certificados</a></nav>
+    </div>
+  </div>
+</section>
 </main>
-<footer>
-<a class="brand" href="../index.html">pedrog.</a>
-<p>Pedro Henrique Santos Garcia<br>Curitiba, Paraná · Design + Computação</p>
-<a href="#conteudo">Voltar ao topo ↑</a>
-</footer>
+<div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

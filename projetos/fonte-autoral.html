@@ -3,101 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Pedro Hand — Fonte autoral. Projetos de Pedro Henrique Santos Garcia: design, jogos e Ciência da Computação.">
-<meta name="theme-color" content="#080d16">
-<title>Pedro Hand — Fonte autoral — Pedro Garcia</title>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0c10">
+<title>Pedro Hand · Fonte autoral · Pedro Garcia</title>
+<meta name="description" content="Pedro Hand: fonte digital criada a partir da caligrafia de Pedro Garcia.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/PedroHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=vitrine-20261217">
-<script src="../script.js?v=logiclab-portraits-20260911" defer>
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=2027-1">
+<script src="../assets/js/site.js?v=2027-1" defer></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="header">
-<a class="brand" href="../index.html" aria-label="Pedro Garcia, início">pedro<span>g.</span>
-</a>
-<nav aria-label="Navegação principal">
-<a href="../index.html#projetos">Projetos</a>
-<a href="../colecao.html">Coleção</a>
-<a href="../index.html#sobre">Sobre</a>
-<a class="nav-contact" href="../index.html#contato">Contato <span aria-hidden="true">↗</span>
-</a>
-</nav>
+<a class="skip" href="#estudo-de-caso">Pular para o conteúdo</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pedro Garcia</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="link" href="../index.html#projetos">Projetos</a>
+      <a class="link" href="../index.html#trajetoria">Trajetória</a>
+      <a class="link" href="#contato">Contato</a>
+      <a class="btn btn-line" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
+    </nav>
+  </div>
 </header>
+
 <main id="conteudo">
-<section class="wrap detail-hero">
-<a class="back" href="../index.html#projetos">← Todos os projetos</a>
-<span class="eyebrow">02 / TIPOGRAFIA AUTORAL</span>
-<h1>Minha letra.<br>Agora, uma fonte.</h1>
-<p class="lead">Pedro Hand é minha caligrafia transformada em uma fonte funcional. Uma marca pessoal que saiu do papel e chegou a O Tirano e a este portfólio.</p>
-<div class="meta">
-<span>Projeto concluído</span>
-<span>Tipografia</span>
-<span>WOFF2 / TTF</span>
-<span>Uso em projetos reais</span>
-</div>
-<p><a class="text-link" href="https://github.com/expedrog-dev/pedro-hand">Ver projeto no GitHub ↗</a></p>
+<section class="cs-hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projetos">← Todos os projetos</a>
+    <div class="cs-hero-grid">
+      <div>
+        <div class="cs-title-row">
+          <h1 id="t-hero">Pedro Hand</h1>
+          <span class="cs-status live">Concluído</span>
+        </div>
+        <p class="cs-lead">Minha caligrafia transformada em uma fonte digital, usada no jogo O Tirano.</p>
+        <div class="cs-actions"><a class="btn btn-primary" href="../assets/fonts/PedroHand.ttf" download>Baixar · TTF</a><a class="btn btn-line" href="https://github.com/expedrog-dev/pedro-hand" rel="noopener">Ver no GitHub ↗</a></div>
+        <dl class="cs-meta">
+          <div><dt class="eyebrow">Tipo</dt><dd>Tipografia</dd></div>
+          <div><dt class="eyebrow">Formatos</dt><dd>WOFF2 · TTF</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
 </section>
-<div class="wrap detail-content">
-<section class="specimen">
-<span class="eyebrow">EXPERIMENTE A PEDRO HAND</span>
-<h2>Escreva uma ideia.</h2>
-<label for="font-text">Seu texto</label>
-<textarea id="font-text" maxlength="500" spellcheck="false">O futuro começa com o que eu crio hoje.</textarea>
-<div class="controls">
-<label for="font-size">Tamanho da letra</label>
-<input id="font-size" type="range" min="24" max="80" value="48">
-<output id="font-size-value" for="font-size">48 px</output>
-</div>
+<section class="light cs-simple-body" id="estudo-de-caso" aria-label="Conteúdo">
+  <div class="wrap">
+        <section class="cs-section" id="teste" aria-labelledby="t-teste">
+          <p class="eyebrow">Experimente</p>
+          <h2 id="t-teste">Escreva uma ideia</h2>
+          <div class="specimen">
+            <label class="specimen-label" for="font-text">Seu texto</label>
+            <textarea id="font-text" maxlength="500" spellcheck="false">O futuro começa com o que eu crio hoje.</textarea>
+            <div class="specimen-controls">
+              <label for="font-size">Tamanho da letra</label>
+              <input id="font-size" type="range" min="24" max="80" value="48">
+              <output id="font-size-value" for="font-size">48 px</output>
+            </div>
+          </div>
+        </section>
+        <section class="cs-section" id="processo" aria-labelledby="t-processo">
+          <p class="eyebrow">Processo</p>
+          <h2 id="t-processo">Da escrita ao arquivo</h2>
+          <div class="cs-text">
+            <p>Eu gosto da minha letra e um dia surgiu a ideia de transformá-la em fonte, como um projeto autoral.</p>
+          </div>
+          <ol class="cs-ordered"><li><strong>Escrita.</strong>O ponto de partida é a própria caligrafia, feita à mão.</li><li><strong>Digitalização.</strong>Os caracteres saem do papel e viram material digital.</li><li><strong>Vetorização.</strong>Os contornos ganham uma forma que pode ser editada e ampliada.</li><li><strong>Glifos e organização.</strong>Letras, números e símbolos são organizados dentro da fonte.</li><li><strong>Aplicação.</strong>A fonte é exportada em formatos para instalar e para a web.</li></ol>
+        </section>
+        <section class="cs-section" id="glifos" aria-labelledby="t-glifos">
+          <p class="eyebrow">Caracteres</p>
+          <h2 id="t-glifos">O conjunto completo</h2>
+          <figure class="cs-figure-wide cs-figure-tall">
+            <img src="../assets/images/pedro-hand-glifos.png" width="1800" height="4640" alt="Prancha da fonte Pedro Hand com letras maiúsculas e minúsculas, números e símbolos." loading="lazy">
+            <figcaption>Prancha de caracteres da Pedro Hand, versão 1.1.</figcaption>
+          </figure>
+          <p class="cs-small">Fonte autoral de Pedro Henrique Santos Garcia. O download não dá licença de redistribuição nem de uso comercial.</p>
+        </section>
+
+        <a class="next-project" href="quiz-logica.html"><span><span class="eyebrow">Próximo projeto</span><br>LogicLab</span><span aria-hidden="true">→</span></a>
+  </div>
 </section>
-<section>
-<span class="eyebrow">DA ESCRITA AO ARQUIVO</span>
-<h2>Uma ideia simples, com a minha cara.</h2>
-<p>Eu gosto da minha letra e, um dia, surgiu a ideia de transformá-la em uma fonte. Achei que seria um projeto autoral interessante para o portfólio — e uma forma de levar algo meu para os projetos digitais.</p>
-<ol class="process">
-<li>
-<strong>Escrita.</strong> O ponto de partida é a própria caligrafia: letras com um desenho pessoal, feito à mão.</li>
-<li>
-<strong>Digitalização.</strong> Os caracteres saem do papel para se tornar material de trabalho digital.</li>
-<li>
-<strong>Vetorização.</strong> Os contornos dos caracteres ganham uma forma que pode ser editada e ampliada.</li>
-<li>
-<strong>Glifos e organização.</strong> Letras, números e símbolos são organizados dentro da fonte.</li>
-<li>
-<strong>Aplicação.</strong> A fonte é exportada em formatos funcionais e utilizada no jogo e neste site.</li>
-</ol>
+
+<section class="contact" id="contato" aria-labelledby="t-cont">
+  <div class="wrap">
+    <p class="eyebrow">Contato</p>
+    <h2 id="t-cont">Vamos conversar.</h2>
+    <ul class="channels">
+      <li><button class="channel" type="button" data-copy="ex.pedrog@gmail.com">
+        <span class="eyebrow">E-mail · copiar</span>
+        <span class="row"><strong>ex.pedrog@gmail.com</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg></span>
+      </button></li>
+      <li><a class="channel" href="https://www.linkedin.com/in/expedrogdev" rel="noopener">
+        <span class="eyebrow">LinkedIn</span>
+        <span class="row"><strong>in/expedrogdev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="https://github.com/expedrog-dev" rel="noopener">
+        <span class="eyebrow">GitHub</span>
+        <span class="row"><strong>expedrog-dev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Em breve">
+        <span class="eyebrow">Currículo · PDF</span>
+        <span class="row"><strong data-cv-label>Baixar</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3v9M5 8l4 4 4-4M3 15h12"/></svg></span>
+      </a></li>
+    </ul>
+    <div class="foot">
+      <span>Pedro Garcia · Curitiba, PR</span>
+      <nav aria-label="Outras páginas"><a href="../colecao.html">Coleção</a><a href="../certificados.html">Certificados</a></nav>
+    </div>
+  </div>
 </section>
-<section>
-<span class="eyebrow">O REPERTÓRIO DE CARACTERES</span>
-<h2>Pequenas formas. Uma identidade inteira.</h2>
-<figure class="detail-visual">
-<img class="glyphs" src="../assets/images/pedro-hand-glifos.png" alt="Prancha da fonte Pedro Hand com seu conjunto de letras, números e símbolos" loading="lazy">
-<figcaption>Prancha real de caracteres da Pedro Hand, versão 1.1.</figcaption>
-</figure>
-</section>
-<section>
-<span class="eyebrow">APLICAÇÃO & RESULTADO</span>
-<h2>A mesma letra em novos lugares.</h2>
-<p>Em O Tirano, a Pedro Hand participa da identidade do jogo. Aqui, aparece em títulos e pequenas intervenções, mantendo os textos longos em uma tipografia de leitura confortável.</p>
-<p>A fonte existe como arquivo instalável e como fonte para a web. Você pode experimentar a versão acima ou baixar o arquivo TTF.</p>
-<a class="button" href="../assets/fonts/PedroHand.ttf" download>Baixar Pedro Hand · TTF ↓</a>
-<p>
-<small>Fonte autoral de Pedro Henrique Santos Garcia. O download não concede uma licença de redistribuição ou uso comercial.</small>
-</p>
-</section>
-</div>
-<div class="wrap">
-<a class="next" href="quiz-logica.html">
-<span>Próximo projeto · Quiz de lógica</span>
-<span aria-hidden="true">↗</span>
-</a>
-</div>
 </main>
-<footer>
-<a class="brand" href="../index.html">pedrog.</a>
-<p>Pedro Henrique Santos Garcia<br>Curitiba, Paraná · Design + Computação</p>
-<a href="#conteudo">Voltar ao topo ↑</a>
-</footer>
+<div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

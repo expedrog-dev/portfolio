@@ -3,59 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Robótica & IoT — Coleção de criações. Projetos de Pedro Henrique Santos Garcia: design, jogos e Ciência da Computação.">
-<meta name="theme-color" content="#080d16">
-<title>Robótica & IoT — Coleção de criações — Pedro Garcia</title>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0c10">
+<title>Robótica · Registros · Pedro Garcia</title>
+<meta name="description" content="Registros de robótica de Pedro Garcia no curso TechBot, da My Robot School.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/PedroHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=vitrine-20261217">
-<script src="../script.js?v=logiclab-portraits-20260911" defer>
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=2027-1">
+<script src="../assets/js/site.js?v=2027-1" defer></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="header">
-<a class="brand" href="../index.html" aria-label="Pedro Garcia, início">pedro<span>g.</span>
-</a>
-<nav aria-label="Navegação principal">
-<a href="../index.html#projetos">Projetos</a>
-<a href="../colecao.html">Coleção</a>
-<a href="../index.html#sobre">Sobre</a>
-<a class="nav-contact" href="../index.html#contato">Contato <span aria-hidden="true">↗</span>
-</a>
-</nav>
+<a class="skip" href="#estudo-de-caso">Pular para o conteúdo</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pedro Garcia</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="link" href="../index.html#projetos">Projetos</a>
+      <a class="link" href="../index.html#trajetoria">Trajetória</a>
+      <a class="link" href="#contato">Contato</a>
+      <a class="btn btn-line" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
+    </nav>
+  </div>
 </header>
+
 <main id="conteudo">
-<section class="wrap detail-hero">
-<a class="back" href="../index.html#projetos">← Todos os projetos</a>
-<span class="eyebrow">COLEÇÃO DE CRIAÇÕES</span>
-<h1>Aprendizados<br>que deixam rastros.</h1>
-<p class="lead">Um arquivo para os projetos de robótica e IoT, trabalhos de design, fotografia e pequenos experimentos.</p>
-<div class="meta">
-<span>TechBot / My Robot School</span>
-<span>≈45 projetos de robótica desenvolvidos</span>
-<span>3 projetos selecionados · registros de 2021</span>
-</div>
+<section class="cs-hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projetos">← Todos os projetos</a>
+    <div class="cs-hero-grid">
+      <div>
+        <div class="cs-title-row">
+          <h1 id="t-hero">Robótica</h1>
+          <span class="cs-status">2021–2022</span>
+        </div>
+        <p class="cs-lead">Do código ao mundo físico: registros do curso TechBot, da My Robot School.</p>
+        <div class="cs-actions"><a class="btn btn-line" href="../colecao.html">Ver a Coleção</a></div>
+      </div>
+    </div>
+  </div>
 </section>
-<div class="wrap detail-content">
-<section>
-<h2>Do código ao mundo físico.</h2>
-<p>Minha formação no TechBot, da My Robot School, aconteceu entre 2021 e 2022. Ao longo desse percurso, desenvolvi dezenas de projetos envolvendo montagem, eletrônica, automação e lógica de programação. Aqui selecionei três registros de 2021: o carro que desvia de obstáculos, o separador de bolinhas e o cofre eletrônico.</p>
-<p>Esta área também reúne espaço para trabalhos de design, fotografia e experimentos menores, com contexto e aprendizados de cada criação.</p>
+<section class="light cs-simple-body" id="estudo-de-caso" aria-label="Conteúdo">
+  <div class="wrap">
+        <section class="cs-section" id="registros" aria-labelledby="t-registros">
+          <p class="eyebrow">Registros</p>
+          <h2 id="t-registros">Três projetos de 2021</h2>
+          <div class="cs-text">
+            <p>Fiz o curso TechBot, da My Robot School, entre 2021 e 2022, com projetos de montagem, eletrônica, automação e lógica de programação. Aqui estão três registros de 2021.</p>
+          </div>
+          <div class="robot-grid">
+            <article class="robot-card">
+              <div class="robot-photo robot-photo--carro"><img src="../assets/images/robotica-carro.png" width="738" height="1600" alt="Pedro em 2021, de camiseta azul, com o carro robótico e as conexões eletrônicas sobre a mesa." loading="lazy"></div>
+              <h3>Carro que desvia de obstáculos</h3>
+              <p>Montei os componentes e trabalhei na lógica de um carro que detecta obstáculos e muda o movimento. Entrada, processamento e saída: ler o ambiente, decidir e acionar os motores.</p>
+            </article>
+            <article class="robot-card">
+              <div class="robot-photo robot-photo--separador"><img src="../assets/images/robotica-separador.png" width="738" height="1600" alt="Pedro, de moletom azul, ajustando a estrutura azul e amarela do separador de bolinhas." loading="lazy"></div>
+              <h3>Separador automatizado de bolinhas</h3>
+              <p>Um mecanismo para separar bolinhas, com montagem da estrutura, conexões eletrônicas e programação dos movimentos.</p>
+            </article>
+            <article class="robot-card">
+              <div class="robot-photo robot-photo--cofre"><img src="../assets/images/robotica-cofre.png" width="738" height="1600" alt="Pedro, de moletom cinza, atrás do cofre eletrônico e de seus componentes conectados." loading="lazy"></div>
+              <h3>Cofre eletrônico</h3>
+              <p>Estrutura física, componentes eletrônicos e a lógica de controle do cofre integrados em um só projeto.</p>
+            </article>
+          </div>
+        </section>
+
+        <a class="next-project" href="../index.html#trajetoria"><span><span class="eyebrow">Próximo projeto</span><br>Trajetória</span><span aria-hidden="true">→</span></a>
+  </div>
 </section>
-<section><a class="button" href="../colecao.html">Explorar fotografia, tipografia e robótica ↗</a><div class="collection-grid"><article><div class="record-photo" style="aspect-ratio:738/732"><img src="../assets/images/robotica-carro.png" alt="Pedro em 2021, de camiseta azul, com o carro robótico e suas conexões eletrônicas sobre a mesa." loading="lazy" style="transform:translateY(-27.125%)"></div><h3>Carro que desvia de obstáculos</h3><p>Projeto do TechBot em que montei e conectei componentes eletrônicos e trabalhei na lógica de um carro capaz de detectar obstáculos e reagir, mudando seu movimento.</p><p>Entrada → processamento → saída: captar informações do ambiente, decidir e acionar motores.</p></article><article><div class="record-photo" style="aspect-ratio:738/980"><img src="../assets/images/robotica-separador.png" alt="Pedro, de moletom azul, ajustando a estrutura azul e amarela do separador de bolinhas." loading="lazy" style="transform:translateY(-19.375%)"></div><h3>Separador automatizado de bolinhas</h3><p>Um mecanismo para separar bolinhas, construído durante o TechBot. O trabalho reuniu montagem da estrutura, conexões eletrônicas e programação para controlar os movimentos do conjunto.</p><p>Montagem mecânica, eletrônica e automação: transformar a lógica do programa em ação física.</p></article><article><div class="record-photo" style="aspect-ratio:738/949"><img src="../assets/images/robotica-cofre.png" alt="Pedro, de moletom cinza, atrás do projeto de cofre eletrônico e de seus componentes conectados." loading="lazy" style="transform:translateY(-20.375%)"></div><h3>Cofre eletrônico</h3><p>Construção de um cofre no TechBot, integrando uma estrutura física, componentes eletrônicos e programação da lógica de controle.</p><p>Integração entre montagem, conexões e controle de um sistema físico.</p></article></div></section>
-</div>
-<div class="wrap">
-<a class="next" href="../index.html#sobre">
-<span>Próximo projeto · Conheça o Pedro</span>
-<span aria-hidden="true">↗</span>
-</a>
-</div>
+
+<section class="contact" id="contato" aria-labelledby="t-cont">
+  <div class="wrap">
+    <p class="eyebrow">Contato</p>
+    <h2 id="t-cont">Vamos conversar.</h2>
+    <ul class="channels">
+      <li><button class="channel" type="button" data-copy="ex.pedrog@gmail.com">
+        <span class="eyebrow">E-mail · copiar</span>
+        <span class="row"><strong>ex.pedrog@gmail.com</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.5A1.5 1.5 0 0 0 10.5 3h-6A1.5 1.5 0 0 0 3 4.5v6A1.5 1.5 0 0 0 4.5 12H6"/></svg></span>
+      </button></li>
+      <li><a class="channel" href="https://www.linkedin.com/in/expedrogdev" rel="noopener">
+        <span class="eyebrow">LinkedIn</span>
+        <span class="row"><strong>in/expedrogdev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="https://github.com/expedrog-dev" rel="noopener">
+        <span class="eyebrow">GitHub</span>
+        <span class="row"><strong>expedrog-dev</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></span>
+      </a></li>
+      <li><a class="channel" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Em breve">
+        <span class="eyebrow">Currículo · PDF</span>
+        <span class="row"><strong data-cv-label>Baixar</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3v9M5 8l4 4 4-4M3 15h12"/></svg></span>
+      </a></li>
+    </ul>
+    <div class="foot">
+      <span>Pedro Garcia · Curitiba, PR</span>
+      <nav aria-label="Outras páginas"><a href="../colecao.html">Coleção</a><a href="../certificados.html">Certificados</a></nav>
+    </div>
+  </div>
+</section>
 </main>
-<footer>
-<a class="brand" href="../index.html">pedrog.</a>
-<p>Pedro Henrique Santos Garcia<br>Curitiba, Paraná · Design + Computação</p>
-<a href="#conteudo">Voltar ao topo ↑</a>
-</footer>
+<div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
