@@ -1,73 +1,42 @@
 /* Página Pulso: iPhone em CSS/SVG, tour guiado externo, claro/escuro e estudo de caso. */
 
 :root {
-  color-scheme: dark light;
-  --p-bg: #080d16;
-  --p-surface: #101d32;
-  --p-surface-elevated: #14233b;
-  --p-text: #e7efff;
-  --p-muted: #a9c3e8;
-  --p-border: #30435e;
-  --p-accent: #83b5ff;
-  --p-btn-bg: #2864c7;
-  --p-btn-hover: #3477dc;
-  --p-btn-text: #ffffff;
-  --p-focus: #83b5ff;
-  --p-chip-bg: rgba(131, 181, 255, 0.08);
-  --p-tour-bg: #122139;
-  --p-tour-shadow: 0 22px 54px rgba(2, 6, 15, 0.55);
-  --p-hotspot: #83b5ff;
-  --p-hotspot-ring: rgba(131, 181, 255, 0.35);
-  --p-empty-bg: #0d182b;
+  color-scheme: dark;
+  --p-bg: #0b0c10;
+  --p-surface: #14161d;
+  --p-surface-elevated: #1b1e27;
+  --p-text: #f2f0eb;
+  --p-muted: #a9acb8;
+  --p-border: rgba(242, 240, 235, 0.16);
+  --p-accent: #e2a3b2;
+  --p-btn-bg: #f2f0eb;
+  --p-btn-hover: #ffffff;
+  --p-btn-text: #0b0c10;
+  --p-focus: #a9bce4;
+  --p-chip-bg: rgba(226, 163, 178, 0.08);
+  --p-tour-bg: #14161d;
+  --p-tour-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+  --p-hotspot: #e2a3b2;
+  --p-hotspot-ring: rgba(226, 163, 178, 0.35);
+  --p-empty-bg: #14161d;
   --p-phone-scale: 0.78;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --p-bg: #f5f7fb;
-  --p-surface: #ffffff;
-  --p-surface-elevated: #edf2fa;
-  --p-text: #0c1729;
-  --p-muted: #3b4f6e;
-  --p-border: #c5d3e8;
-  --p-accent: #1b54b5;
-  --p-btn-bg: #1b54b5;
-  --p-btn-hover: #154496;
-  --p-btn-text: #ffffff;
-  --p-focus: #1b54b5;
-  --p-chip-bg: rgba(27, 84, 181, 0.08);
-  --p-tour-bg: #ffffff;
-  --p-tour-shadow: 0 18px 46px rgba(12, 23, 41, 0.14);
-  --p-hotspot: #1b54b5;
-  --p-hotspot-ring: rgba(27, 84, 181, 0.28);
-  --p-empty-bg: #ffffff;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --p-bg: #f5f7fb;
-    --p-surface: #ffffff;
-    --p-surface-elevated: #edf2fa;
-    --p-text: #0c1729;
-    --p-muted: #3b4f6e;
-    --p-border: #c5d3e8;
-    --p-accent: #1b54b5;
-    --p-btn-bg: #1b54b5;
-    --p-btn-hover: #154496;
-    --p-btn-text: #ffffff;
-    --p-focus: #1b54b5;
-    --p-chip-bg: rgba(27, 84, 181, 0.08);
-    --p-tour-bg: #ffffff;
-    --p-tour-shadow: 0 18px 46px rgba(12, 23, 41, 0.14);
-    --p-hotspot: #1b54b5;
-    --p-hotspot-ring: rgba(27, 84, 181, 0.28);
-    --p-empty-bg: #ffffff;
-  }
+/* Seções claras do estudo de caso usam a mesma paleta em versão clara. */
+.page-pulso .light {
+  --p-bg: #f2f0eb;
+  --p-surface: #f7f5f0;
+  --p-surface-elevated: #e7e4dc;
+  --p-text: #0b0c10;
+  --p-muted: #4f4d48;
+  --p-border: #d4d0c6;
+  --p-accent: #6b1d2f;
+  --p-chip-bg: rgba(107, 29, 47, 0.06);
+  --p-focus: #233458;
 }
 
 body.page-pulso {
-  background: var(--p-bg);
+  background: var(--ink);
   color: var(--p-text);
   overflow-x: clip;
 }
@@ -926,3 +895,17 @@ body.page-pulso .phone-fallback-bar p {
     transition: none !important;
   }
 }
+
+/* Ajustes da base 2027: título e tour seguem a tipografia do site. */
+.pulso-intro h1 {
+  font: 600 clamp(3rem, 8vw, 5.5rem)/0.95 var(--sans);
+  letter-spacing: -0.05em;
+  margin: 0 0 16px;
+}
+
+.pulso-intro .cs-meta { margin-top: 28px; }
+.tour-dialog { border-width: 1px; border-radius: var(--radius); }
+.tour-dialog h2 { letter-spacing: -0.02em; }
+.phone-status-note, .tour-kbd-tip { font-family: var(--mono); font-size: 0.75rem; }
+.page-pulso .arch .arch-t, .page-pulso .arch .arch-s, .page-pulso .arch .arch-m { font-family: var(--sans); }
+.cs-kicker { color: var(--wine-soft); }
