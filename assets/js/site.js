@@ -66,7 +66,7 @@
     setInterval(tick, 20000);
   }
 
-  /* Widget "Em destaque": troca de projeto a cada 6 s; pausa com o mouse em cima, com foco ou com a aba escondida. */
+  /* Widget "Destaques": troca de projeto a cada 6 s; pausa com o mouse em cima, com foco ou com a aba escondida. */
   const feat = document.querySelector('[data-featured]');
   if (feat) {
     const slides = [...feat.querySelectorAll('.slide')];
