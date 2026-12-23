@@ -12,7 +12,7 @@
   if (wctx) {
     const LINES = 7, STEP = 22;
     const colors = ['169,157,242', '196,160,230', '244,169,201'];
-    const target = { x: innerWidth * 0.6, y: innerHeight * 0.55 };
+    const target = { x: innerWidth * 0.5, y: innerHeight * 0.5 };
     const cur = { ...target };
     let W = 0, H = 0, raf = 0;
 
@@ -29,7 +29,7 @@
       wctx.clearRect(0, 0, W, H);
       const amp = Math.min(H * 0.07, 56);
       for (let i = 0; i < LINES; i++) {
-        const base = H * (0.46 + i * 0.07);
+        const base = H * (0.29 + i * 0.07);
         wctx.beginPath();
         for (let x = -STEP; x <= W + STEP; x += STEP) {
           const d = x - cur.x;
@@ -139,8 +139,9 @@
         duration = 380;
       } else {
         frames = [{ transform: 'none', opacity: 1 }, { transform: 'scale(0.96)', opacity: 0 }];
+        duration = 200;
       }
-      const anim = d.animate(frames, { duration, easing: how === 'min' ? 'cubic-bezier(0.5, 0, 0.75, 0)' : 'ease-in', fill: 'forwards' });
+      const anim = d.animate(frames, { duration, easing: how === 'min' ? 'cubic-bezier(0.5, 0, 0.75, 0)' : 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
       const done = () => { d.close(); anim.cancel(); };
       anim.finished.then(done, done);
     };
@@ -156,8 +157,11 @@
       if (zoom) {
         const [ax, ay] = center(from.getBoundingClientRect());
         const [bx, by] = center(d.getBoundingClientRect());
-        d.animate([{ transform: `translate(${ax - bx}px, ${ay - by}px) scale(0.12)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
-          { duration: 320, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+        d.dataset.anim = '';
+        const a = d.animate([{ transform: `translate(${ax - bx}px, ${ay - by}px) scale(0.2)`, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }],
+          { duration: 420, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+        const settle = () => delete d.dataset.anim;
+        a.finished.then(settle, settle);
       }
       mark(d.id, true);
       if (appName) appName.textContent = d.querySelector('.win-title')?.textContent || homeName;
@@ -231,7 +235,7 @@
   if (projLink) {
     const MENU = [
       ['Apps', [['Pulso', 'projetos/pulso.html', 'pulso'], ['Ara', 'projetos/ara.html', 'ara'], ['LanguageHub', 'projetos/languagehub.html', 'languagehub'], ['LogicLab', 'projetos/quiz-logica.html'], ['O Tirano', 'projetos/o-tirano.html', 'tirano']]],
-      ['Sites', [["Teo's Doces", 'projetos/teos-doces.html', 'teos'], ['Peônia Decor', 'https://peoniadecor.pages.dev'], ['Tronco Vet+', 'https://expedrog-dev.github.io/tronco-vet/']]],
+      ['Sites', [["Teo's Doces", 'projetos/teos-doces.html', 'teos'], ['Peônia Decor', 'https://peoniadecor.pages.dev', 'peonia'], ['Tronco Vet+', 'https://expedrog-dev.github.io/tronco-vet/']]],
       ['Laboratório', [['Travessia Inteligente', 'https://expedrog-dev.github.io/travessia-inteligente/'], ['Robótica e IoT', 'projetos/robotica-iot.html'], ['Pedro Hand', 'projetos/fonte-autoral.html']]],
       ['Mais', [['Certificados', 'certificados.html']]],
     ];
