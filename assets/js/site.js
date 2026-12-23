@@ -66,6 +66,33 @@
   }
 
   /* Janelas da home: cada ícone abre um <dialog>; o endereço (#pulso, #sobre...) abre direto. */
+  /* Widget "Em destaque": troca de projeto a cada 6 s; pausa com o mouse em cima, com foco ou com a aba escondida. */
+  const feat = document.querySelector('[data-featured]');
+  if (feat) {
+    const slides = [...feat.querySelectorAll('.slide')];
+    const dots = [...feat.querySelectorAll('.dots button')];
+    let cur = 0;
+    let paused = false;
+    const show = (i) => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((sl, k) => {
+        const on = k === cur;
+        sl.classList.toggle('on', on);
+        sl.toggleAttribute('aria-hidden', !on);
+        sl.querySelector('button').tabIndex = on ? 0 : -1;
+        const img = sl.querySelector('img');
+        if (on && img.loading === 'lazy') img.loading = 'eager';
+      });
+      dots.forEach((d, k) => (k === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    };
+    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    ['pointerenter', 'focusin'].forEach((ev) => feat.addEventListener(ev, () => { paused = true; }));
+    ['pointerleave', 'focusout'].forEach((ev) => feat.addEventListener(ev, () => { paused = false; }));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { if (!paused && !document.hidden && !document.querySelector('dialog[open]')) show(cur + 1); }, 6000);
+    }
+  }
+
   const wins = [...document.querySelectorAll('dialog.win')];
   if (wins.length) {
     const alias = { trajetoria: 'sobre', projetos: '' };
