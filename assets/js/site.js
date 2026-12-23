@@ -2,108 +2,90 @@
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* Barra superior: fica sólida assim que a página rola. */
-  const bar = document.querySelector('.bar');
-  if (bar) {
-    const onScroll = () => bar.classList.toggle('solid', window.scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* Abertura da home: grade de pontos que reage ao cursor; a mira encaixa sempre na grade. */
-  const canvas = document.getElementById('grid');
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext('2d', { alpha: false });
-    const host = canvas.parentElement;
-    const GAP = 28;
-    const RADIUS = 160;
-    const C = { ink: [11, 12, 16], wine: [142, 42, 65], navy: [35, 52, 88], dotA: [226, 163, 178], dotB: [169, 188, 228] };
-    const ptr = { x: 0, y: 0, tx: 0, ty: 0, gx: 0, gy: 0, active: false };
-    const t0 = performance.now();
-    let w = 0, h = 0, raf = 0, visible = true;
-
-    const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-    const blob = (x, y, r, c, a) => {
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, rgba(c, a));
-      g.addColorStop(1, rgba(c, 0));
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    };
-
-    const draw = (now) => {
-      const still = reduce.matches;
-      const t = still ? 0 : (now - t0) / 1000;
-      if (!ptr.active && !still) {
-        ptr.tx = w * (0.62 + 0.22 * Math.sin(t * 0.21));
-        ptr.ty = h * (0.42 + 0.18 * Math.sin(t * 0.33 + 1));
-      }
-      const ease = still ? 1 : 0.08;
-      ptr.x += (ptr.tx - ptr.x) * ease;
-      ptr.y += (ptr.ty - ptr.y) * ease;
-
-      ctx.fillStyle = rgba(C.ink, 1);
-      ctx.fillRect(0, 0, w, h);
-      const big = Math.max(w, h);
-      blob(w * (0.78 + 0.06 * Math.sin(t * 0.17)), h * (0.28 + 0.08 * Math.cos(t * 0.13)), big * 0.55, C.wine, 0.55);
-      blob(w * (0.18 + 0.06 * Math.cos(t * 0.11)), h * (0.85 + 0.05 * Math.sin(t * 0.15)), big * 0.6, C.navy, 0.7);
-      blob(ptr.x, ptr.y, RADIUS * 2.2, mix(C.wine, C.navy, ptr.x / Math.max(w, 1)), 0.45);
-
-      const ox = (w % GAP) / 2;
-      const oy = (h % GAP) / 2;
-      const r2 = RADIUS * RADIUS;
-      for (let y = oy; y <= h; y += GAP) {
-        for (let x = ox; x <= w; x += GAP) {
-          const dx = x - ptr.x, dy = y - ptr.y, d2 = dx * dx + dy * dy;
-          const k = d2 < r2 * 4 ? Math.exp(-d2 / (2 * r2)) : 0;
-          const s = 1 + k * 1.6;
-          ctx.fillStyle = rgba(mix(C.dotB, C.dotA, x / w), 0.13 + k * 0.6);
-          ctx.fillRect(x - s / 2, y - s / 2, s, s);
-        }
-      }
-
-      const snap = still ? 1 : 0.25;
-      ptr.gx += (ox + Math.round((ptr.x - ox) / GAP) * GAP - ptr.gx) * snap;
-      ptr.gy += (oy + Math.round((ptr.y - oy) / GAP) * GAP - ptr.gy) * snap;
-      if (ptr.active) {
-        ctx.fillStyle = 'rgba(242,240,235,0.10)';
-        ctx.fillRect(Math.round(ptr.gx), 0, 1, h);
-        ctx.fillRect(0, Math.round(ptr.gy), w, 1);
-        ctx.strokeStyle = 'rgba(242,240,235,0.55)';
-        ctx.strokeRect(Math.round(ptr.gx) - 4.5, Math.round(ptr.gy) - 4.5, 9, 9);
-      }
-    };
+  /* Fundo de ondas: linhas finas que se curvam na direção do mouse (ou do dedo). */
+  const waves = document.createElement('canvas');
+  waves.className = 'waves';
+  waves.setAttribute('aria-hidden', 'true');
+  document.body.prepend(waves);
+  const wctx = waves.getContext('2d');
+  if (wctx) {
+    const LINES = 7, STEP = 22;
+    const colors = ['169,157,242', '196,160,230', '244,169,201'];
+    const target = { x: innerWidth * 0.6, y: innerHeight * 0.55 };
+    const cur = { ...target };
+    let W = 0, H = 0, raf = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      w = host.clientWidth;
-      h = host.clientHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!ptr.active) { ptr.x = ptr.tx = w * 0.7; ptr.y = ptr.ty = h * 0.4; }
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = innerWidth; H = innerHeight;
+      waves.width = Math.round(W * dpr); waves.height = Math.round(H * dpr);
+      wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw(performance.now());
     };
-    const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
-    const start = () => { if (!raf && visible && !document.hidden && !reduce.matches) raf = requestAnimationFrame(loop); };
+    const draw = (t) => {
+      cur.x += (target.x - cur.x) * 0.08;
+      cur.y += (target.y - cur.y) * 0.08;
+      wctx.clearRect(0, 0, W, H);
+      const amp = Math.min(H * 0.07, 56);
+      for (let i = 0; i < LINES; i++) {
+        const base = H * (0.46 + i * 0.07);
+        wctx.beginPath();
+        for (let x = -STEP; x <= W + STEP; x += STEP) {
+          const d = x - cur.x;
+          const pull = Math.exp(-(d * d) / 60000) * (cur.y - base) * 0.2;
+          const y = base + Math.sin(x * 0.0032 + t * 0.00018 + i * 0.6) * (amp + i * 5) + pull;
+          if (x === -STEP) wctx.moveTo(x, y); else wctx.lineTo(x, y);
+        }
+        wctx.strokeStyle = `rgba(${colors[i % 3]},${0.16 + (i % 3) * 0.07})`;
+        wctx.lineWidth = i === 3 ? 1.8 : 1.1;
+        wctx.stroke();
+      }
+    };
+    const loop = (t) => { draw(t); raf = requestAnimationFrame(loop); };
+    const start = () => { if (!raf && !document.hidden && !reduce.matches) raf = requestAnimationFrame(loop); };
     const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-
-    host.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = host.getBoundingClientRect();
-      ptr.tx = e.clientX - r.left;
-      ptr.ty = e.clientY - r.top;
-      ptr.active = true;
-      if (reduce.matches) draw(performance.now());
-    });
-    host.addEventListener('pointerleave', () => { ptr.active = false; if (reduce.matches) draw(performance.now()); });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(host);
+    addEventListener('pointermove', (e) => { target.x = e.clientX; target.y = e.clientY; }, { passive: true });
+    addEventListener('resize', resize);
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
     reduce.addEventListener('change', () => { stop(); resize(); start(); });
-    new ResizeObserver(resize).observe(host);
     resize();
     start();
+  }
+
+  /* Relógio da barra de menus (home). */
+  const clocks = document.querySelectorAll('[data-clock]');
+  if (clocks.length) {
+    const long = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const short = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const tick = () => {
+      const now = new Date();
+      clocks.forEach((c) => { c.textContent = c.dataset.clock === 'short' ? short.format(now) : long.format(now).replace(/\./g, '').replace(',', ''); });
+    };
+    tick();
+    setInterval(tick, 20000);
+  }
+
+  /* Janelas da home: cada ícone abre um <dialog>; o endereço (#pulso, #sobre...) abre direto. */
+  const wins = [...document.querySelectorAll('dialog.win')];
+  if (wins.length) {
+    const alias = { trajetoria: 'sobre', projetos: '' };
+    const open = (id) => {
+      const d = document.getElementById(id in alias ? alias[id] : id);
+      if (!(d instanceof HTMLDialogElement) || d.open) return;
+      wins.forEach((w) => w.open && w.close());
+      d.showModal();
+      d.querySelector('.win-body').scrollTop = 0;
+      history.replaceState(null, '', '#' + d.id);
+    };
+    document.querySelectorAll('[data-win]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(b.dataset.win); }));
+    wins.forEach((d) => {
+      d.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+      d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+      d.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => d.close()));
+    });
+    const fromHash = () => { if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1))); };
+    fromHash();
+    addEventListener('hashchange', fromHash);
   }
 
   /* Índice lateral: marca o item visível. */
@@ -130,30 +112,6 @@
     videos.forEach((v) => vio.observe(v));
   }
 
-  /* Abas da trajetória (padrão WAI-ARIA: setas, Home e End). */
-  document.querySelectorAll('[role="tablist"]').forEach((list) => {
-    const tabs = [...list.querySelectorAll('[role="tab"]')];
-    const select = (tab, focus) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !on;
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(tab, false));
-      tab.addEventListener('keydown', (e) => {
-        const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
-        if (!(e.key in keys)) return;
-        e.preventDefault();
-        select(tabs[(keys[e.key] + tabs.length) % tabs.length], true);
-      });
-    });
-  });
-
   /* Currículo: o botão só fica ativo quando o PDF existe na pasta assets/docs/. */
   const cvLinks = document.querySelectorAll('[data-cv]');
   if (cvLinks.length) {
@@ -173,13 +131,23 @@
   const toast = document.querySelector('.toast');
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const text = b.dataset.copy;
+    const legacyCopy = () => {
+      const t = Object.assign(document.createElement('textarea'), { value: text });
+      t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;opacity:0';
+      b.append(t);
+      t.select();
+      const ok = document.execCommand('copy');
+      t.remove();
+      return ok;
+    };
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      location.href = 'mailto:' + text;
-      return;
+      if (!legacyCopy()) { location.href = 'mailto:' + text; return; }
     }
     if (!toast) return;
+    (b.closest('dialog') || document.body).append(toast);
     toast.textContent = 'E-mail copiado';
     toast.classList.add('on');
     setTimeout(() => toast.classList.remove('on'), 1800);
