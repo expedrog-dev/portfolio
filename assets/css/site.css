@@ -19,7 +19,7 @@
   --line-light: #d9d1e2;
   --line-strong: rgba(247, 242, 251, 0.3);
   --glass: rgba(23, 19, 41, 0.55);
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
   --gutter: clamp(20px, 5vw, 64px);
   --max: 1240px;
