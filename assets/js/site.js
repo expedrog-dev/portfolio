@@ -157,11 +157,8 @@
       if (zoom) {
         const [ax, ay] = center(from.getBoundingClientRect());
         const [bx, by] = center(d.getBoundingClientRect());
-        d.dataset.anim = '';
-        const a = d.animate([{ transform: `translate(${ax - bx}px, ${ay - by}px) scale(0.2)`, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }],
+        d.animate([{ transform: `translate(${ax - bx}px, ${ay - by}px) scale(0.2)`, opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }],
           { duration: 420, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
-        const settle = () => delete d.dataset.anim;
-        a.finished.then(settle, settle);
       }
       mark(d.id, true);
       if (appName) appName.textContent = d.querySelector('.win-title')?.textContent || homeName;
