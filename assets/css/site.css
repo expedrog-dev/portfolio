@@ -197,7 +197,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .contact { background: linear-gradient(135deg, var(--wine) 0%, #3a1424 38%, var(--navy) 100%); }
 .contact .wrap { padding-top: clamp(72px, 10vw, 128px); padding-bottom: 40px; }
 .contact .eyebrow { color: rgba(242, 240, 235, 0.72); }
-.contact h2 { margin-top: 12px; font: 600 clamp(2.4rem, 7vw, 5rem)/0.95 var(--sans); letter-spacing: -0.05em; }
+.contact h2 { margin-top: 12px; font: 600 clamp(2.0rem, 7vw, 5rem)/0.95 var(--sans); letter-spacing: -0.05em; }
 .channels { display: grid; gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
 @media (min-width: 640px) { .channels { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .channels { grid-template-columns: repeat(4, 1fr); } }
