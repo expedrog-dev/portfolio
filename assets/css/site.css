@@ -433,7 +433,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
   .featured { order: 3; max-width: none; }
   .agora { order: 4; margin-top: 0; }
   .apps { justify-self: stretch; grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 4px; }
-  .app { width: auto; }
+  .app { width: 100%; min-width: 0; }
+  .app .name { max-width: 100%; overflow-wrap: anywhere; }
 }
 @media (max-width: 700px) {
   .desk-page .menubar { display: none; }
