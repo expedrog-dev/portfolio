@@ -2,235 +2,200 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0b0c10">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0b1a">
 <title>Pedro Garcia · Front-end e design de interfaces</title>
 <meta name="description" content="Portfólio de Pedro Garcia: front-end e design de interfaces. Projetos publicados, estudos de caso e contato.">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=2027-2">
-<script src="assets/js/site.js?v=2027-2" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=2027-4">
+<script src="assets/js/site.js?v=2027-4" defer></script>
 </head>
-<body>
+<body class="desk-page">
 <a class="skip" href="#projetos">Pular para os projetos</a>
 
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#topo" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pedro Garcia</a>
-    <nav class="nav" aria-label="Principal">
-      <a class="link" href="#projetos">Projetos</a>
-      <a class="link" href="#trajetoria">Trajetória</a>
-      <a class="link" href="#contato">Contato</a>
-      <a class="btn btn-line" href="assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
-    </nav>
+<header class="menubar">
+  <a class="brand" href="./" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pedro Garcia</a>
+  <nav aria-label="Principal">
+    <a class="item" href="#projetos">Projetos</a>
+    <button class="item" type="button" data-win="sobre">Sobre</button>
+    <button class="item" type="button" data-win="contato">Contato</button>
+  </nav>
+  <div class="tray">
+    <a class="item" href="assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
+    <span class="clock" data-clock aria-hidden="true"></span>
   </div>
 </header>
+<div class="statusbar" aria-hidden="true"><span data-clock="short"></span><span class="mark"><i></i><i></i><i></i><i></i></span></div>
 
-<main>
-<section class="hero" id="topo" aria-labelledby="nome">
-  <canvas id="grid" aria-hidden="true"></canvas>
-  <div class="wrap hero-main">
-    <p class="eyebrow">Ciência da Computação · PUCPR · Curitiba</p>
-    <h1 id="nome">Pedro Garcia</h1>
-    <p class="role">Front-end <span>e</span> <b>design de interfaces</b></p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#projetos">Ver projetos
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
-      <a class="btn btn-line" href="assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Baixar currículo (PDF)</span></a>
-    </div>
+<main class="desk" id="topo">
+  <div class="widgets">
+    <section class="widget hello" aria-labelledby="nome">
+      <p class="eyebrow">Ciência da Computação · PUCPR · Curitiba</p>
+      <h1 id="nome">Pedro Garcia</h1>
+      <p class="role">Front-end <span>e</span> design de interfaces</p>
+      <p class="intro">Desenho a interface e construo o que faz ela funcionar. Tenho apps e sites no ar, dois deles para clientes.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Baixar currículo</span></a>
+        <button class="btn btn-line" type="button" data-win="sobre">Sobre mim</button>
+      </div>
+    </section>
+    <section class="widget agora" aria-labelledby="t-agora">
+      <h2 class="eyebrow" id="t-agora">Agora</h2>
+      <dl class="now-list">
+        <div><dt>Faculdade</dt><dd>Ciência da Computação na PUCPR e Centro Acadêmico</dd></div>
+        <div><dt>Trabalho</dt><dd>Desenvolvedor web freelance desde outubro de 2026</dd></div>
+        <div><dt>Construindo</dt><dd>Ara, com testes finais no iPhone e no iPad</dd></div>
+        <div><dt>Estudando</dt><dd>Linguagem C e inglês</dd></div>
+      </dl>
+    </section>
   </div>
-  <div class="wrap">
-    <ul class="facts">
-      <li><span class="eyebrow">Front-end</span><p>HTML · CSS · JavaScript · React · TypeScript</p></li>
-      <li><span class="eyebrow">Design</span><p>Interface · Tipografia · Identidade visual</p></li>
-      <li><span class="eyebrow">Publicados</span><p>10 projetos, 2 para clientes</p></li>
+
+  <section class="widget featured" aria-labelledby="t-destaque" data-featured>
+    <div class="feat-head"><h2 class="eyebrow" id="t-destaque">Em destaque</h2><div class="dots" role="group" aria-label="Escolher projeto"><button type="button" aria-label="Mostrar Pulso" aria-current="true"></button><button type="button" aria-label="Mostrar Teo's Doces"></button><button type="button" aria-label="Mostrar Ara"></button><button type="button" aria-label="Mostrar LanguageHub"></button><button type="button" aria-label="Mostrar O Tirano"></button></div></div>
+    <ul class="slides">
+        <li class="slide on phone"><button type="button" data-win="pulso"><span class="shot"><img src="assets/images/posters/pulso.jpg" alt="Tela inicial do Pulso no iPhone" loading="eager"></span><span class="cap"><strong>Pulso</strong><span>App de plantões para uma pediatra</span></span></button></li>
+        <li class="slide" aria-hidden="true"><button type="button" data-win="teos" tabindex="-1"><span class="shot"><img src="assets/images/posters/teos.jpg" alt="Cardápio do site da Teo's Doces" loading="lazy"></span><span class="cap"><strong>Teo's Doces</strong><span>Loja online de uma confeitaria, cliente</span></span></button></li>
+        <li class="slide phone" aria-hidden="true"><button type="button" data-win="ara" tabindex="-1"><span class="shot"><img src="assets/images/posters/ara.jpg" alt="Tela inicial do Ara" loading="lazy"></span><span class="cap"><strong>Ara</strong><span>Organizador pessoal para iPhone, iPad e Mac</span></span></button></li>
+        <li class="slide" aria-hidden="true"><button type="button" data-win="languagehub" tabindex="-1"><span class="shot"><img src="assets/images/posters/languagehub.jpg" alt="Página inicial do LanguageHub" loading="lazy"></span><span class="cap"><strong>LanguageHub</strong><span>Revisão de inglês, projeto em grupo</span></span></button></li>
+        <li class="slide" aria-hidden="true"><button type="button" data-win="tirano" tabindex="-1"><span class="shot"><img src="assets/images/posters/tirano.jpg" alt="Cena do jogo O Tirano em pixel art" loading="lazy"></span><span class="cap"><strong>O Tirano</strong><span>Jogo narrativo em pixel art</span></span></button></li>
+    </ul>
+  </section>
+
+  <ul class="apps" id="projetos" aria-label="Projetos">
+    <li><button class="app" type="button" data-win="pulso"><span class="ico i-pulso" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h6l3-7 5 13 3-6h7"/></svg></span><span class="name">Pulso</span></button></li>
+    <li><button class="app" type="button" data-win="languagehub"><span class="ico i-lh" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="9" y="6" width="16" height="12" rx="2.5"/><path d="M7 11v11a2 2 0 002 2h13" stroke-linecap="round"/></svg></span><span class="name">LanguageHub</span></button></li>
+    <li><button class="app" type="button" data-win="teos"><span class="ico i-teos" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#f3dcc0" stroke-width="2.2" stroke-linejoin="round"><path d="M8 15c0-5 3.5-8 8-8s8 3 8 8z"/><path d="M9 15l2 11h10l2-11M13 15l1 11M19 15l-1 11"/></svg></span><span class="name">Teo's Doces</span></button></li>
+    <li><button class="app" type="button" data-win="tirano"><span class="ico i-tirano" aria-hidden="true"><svg viewBox="0 0 32 32" fill="#2b1a07"><path d="M6 22l-1-12 6 5 5-8 5 8 6-5-1 12z"/><rect x="6" y="24" width="20" height="3" rx="1"/></svg></span><span class="name">O Tirano</span></button></li>
+    <li><button class="app" type="button" data-win="ara"><span class="ico i-ara" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="#f3e7c8"/><circle cx="20" cy="12.5" r="7" fill="#1a2350"/></svg></span><span class="name">Ara</span></button></li>
+    <li><button class="app" type="button" data-win="outros"><span class="ico i-pasta" aria-hidden="true"><svg viewBox="0 0 32 32" fill="rgba(43,29,85,.45)"><path d="M5 10a2 2 0 012-2h6l2 3h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2z"/></svg></span><span class="name">Outros projetos</span></button></li>
+    <li><a class="app" href="colecao.html"><span class="ico i-colecao" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#3a1024" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="8" width="22" height="17" rx="3"/><path d="M5 21l6-6 5 5 3-3 8 7" /><circle cx="21" cy="13" r="2" fill="#3a1024" stroke="none"/></svg></span><span class="name">Coleção</span></a></li>
+    <li><a class="app" href="certificados.html"><span class="ico i-cert" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><circle cx="16" cy="13" r="6.5"/><path d="M12 18.5L10 27l6-3 6 3-2-8.5"/></svg></span><span class="name">Certificados</span></a></li>
+  </ul>
+</main>
+
+<nav class="dock" aria-label="Atalhos">
+  <button class="dock-item d-sobre" type="button" data-win="sobre" aria-label="Sobre mim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="tip">Sobre mim</span></button>
+  <span class="sep" aria-hidden="true"></span>
+  <a class="dock-item d-cv" href="assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve" aria-label="Baixar currículo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="tip" data-cv-label>Currículo</span></a>
+  <button class="dock-item d-mail" type="button" data-copy="ex.pedrog@gmail.com" aria-label="Copiar e-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span class="tip">Copiar e-mail</span></button>
+  <a class="dock-item d-in" href="https://www.linkedin.com/in/expedrogdev" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9h3v10H5zM6.5 4a1.7 1.7 0 110 3.4 1.7 1.7 0 010-3.4zM10 9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 3 0 3.5 2 3.5 4.5V19h-3v-5c0-1.2 0-2.6-1.6-2.6S13 12.6 13 13.9V19h-3z"/></svg><span class="tip">LinkedIn</span></a>
+  <a class="dock-item d-gh" href="https://github.com/expedrog-dev" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg><span class="tip">GitHub</span></a>
+</nav>
+
+<!-- Janelas -->
+<dialog class="win" id="pulso" aria-labelledby="t-pulso">
+  <div class="win-bar"><div class="lights"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><i></i><i></i></div><span class="win-title">Pulso</span></div>
+  <div class="win-body">
+    <figure class="win-media"><img src="assets/images/posters/pulso.jpg" alt="Tela inicial do Pulso no iPhone" loading="lazy"></figure>
+    <div class="win-head"><h2 id="t-pulso">Pulso</h2><span class="status live">No ar</span></div>
+    <p class="desc">App de plantões médicos para uma pediatra: próximo plantão, aviso na hora de sair e ganhos do mês. Funciona sem internet.</p>
+    <ul class="tags" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>PWA</li><li>Vercel</li><li>MongoDB</li></ul>
+    <ol class="rdr" aria-label="Resumo">
+      <li><h3>O problema</h3><p>Escala fixa, extras e trocas espalhados entre WhatsApp, agenda e memória.</p></li>
+      <li><h3>A decisão</h3><p>Uma tela inicial com uma única resposta: quando é o próximo plantão.</p></li>
+      <li><h3>Onde chegou</h3><p>Publicado, funciona offline e tem modo demonstração com tour guiado.</p></li>
+    </ol>
+    <div class="p-links"><a class="btn btn-primary" href="projetos/pulso.html">Estudo de caso e demonstração</a></div>
+  </div>
+</dialog>
+
+<dialog class="win" id="languagehub" aria-labelledby="t-lh">
+  <div class="win-bar"><div class="lights"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><i></i><i></i></div><span class="win-title">LanguageHub</span></div>
+  <div class="win-body">
+    <figure class="win-media"><img src="assets/images/posters/languagehub.jpg" alt="Página inicial do LanguageHub" loading="lazy"></figure>
+    <div class="win-head"><h2 id="t-lh">LanguageHub</h2><span class="status live">No ar</span></div>
+    <p class="desc">Plataforma de revisão de inglês com flashcards, revisão espaçada, quizzes, contas e progresso salvo.</p>
+    <ul class="tags" aria-label="Tecnologias"><li>Design de interface</li><li>Vercel</li><li>MongoDB</li></ul>
+    <p class="credit">Grupo: Giovanna, Christian, Ashley, Otávio e Pedro. Minha parte: planejamento e todo o design.</p>
+    <div class="p-links"><a class="btn btn-primary" href="projetos/languagehub.html">Estudo de caso</a><a class="btn btn-line" href="https://languagehub-kappa.vercel.app/" rel="noopener">Abrir o site ↗</a></div>
+  </div>
+</dialog>
+
+<dialog class="win" id="teos" aria-labelledby="t-teos">
+  <div class="win-bar"><div class="lights"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><i></i><i></i></div><span class="win-title">Teo's Doces</span></div>
+  <div class="win-body">
+    <figure class="win-media"><img src="assets/images/posters/teos.jpg" alt="Cardápio do site da Teo's Doces" loading="lazy"></figure>
+    <div class="win-head"><h2 id="t-teos">Teo's Doces</h2><span class="status live">No ar</span></div>
+    <p class="desc">Cardápio, sacola e pedido pelo WhatsApp para uma confeitaria, com área de administrador e integração com o Google Planilhas. Meu primeiro cliente.</p>
+    <ul class="tags" aria-label="Tecnologias"><li>Next.js</li><li>Supabase</li><li>Netlify</li></ul>
+    <div class="p-links"><a class="btn btn-primary" href="projetos/teos-doces.html">Estudo de caso</a><a class="btn btn-line" href="https://teosdoces.com.br" rel="noopener">Abrir o site ↗</a></div>
+  </div>
+</dialog>
+
+<dialog class="win" id="tirano" aria-labelledby="t-tirano">
+  <div class="win-bar"><div class="lights"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><i></i><i></i></div><span class="win-title">O Tirano</span></div>
+  <div class="win-body">
+    <figure class="win-media"><img src="assets/images/posters/tirano.jpg" alt="Cena do jogo O Tirano em pixel art" loading="lazy"></figure>
+    <div class="win-head"><h2 id="t-tirano">O Tirano</h2><span class="status live">Publicado</span></div>
+    <p class="desc">Jogo narrativo em pixel art inspirado em Édipo Rei, com investigação e escolhas.</p>
+    <ul class="tags" aria-label="Tecnologias"><li>Construct 3</li><li>Game design</li><li>itch.io</li></ul>
+    <p class="credit">Programação e direção: Pedro. Mapas: Maria.</p>
+    <div class="p-links"><a class="btn btn-primary" href="projetos/o-tirano.html">Estudo de caso</a><a class="btn btn-line" href="https://expedro-dev.itch.io/o-tirano" rel="noopener">Jogar no itch.io ↗</a></div>
+  </div>
+</dialog>
+
+<dialog class="win" id="ara" aria-labelledby="t-ara">
+  <div class="win-bar"><div class="lights"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><i></i><i></i></div><span class="win-title">Ara</span></div>
+  <div class="win-body">
+    <figure class="win-media"><img src="assets/images/posters/ara.jpg" alt="Tela inicial do Ara" loading="lazy"></figure>
+    <div class="win-head"><h2 id="t-ara">Ara</h2><span class="status">Em evolução</span></div>
+    <p class="desc">Organizador pessoal gratuito e offline: agenda, finanças, saúde e estudos em um app instalado pelo navegador, no iPhone, no iPad e no Mac.</p>
+    <ul class="tags" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>PWA</li></ul>
+    <div class="p-links"><a class="btn btn-primary" href="projetos/ara.html">Estudo de caso</a></div>
+  </div>
+</dialog>
+
+<dialog class="win" id="outros" aria-labelledby="t-outros">
+  <div class="win-bar"><div class="lights"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><i></i><i></i></div><span class="win-title">Outros projetos</span></div>
+  <div class="win-body">
+    <h2 id="t-outros">Outros projetos</h2>
+    <ul class="mini-apps">
+      <li><a class="app" href="projetos/quiz-logica.html"><span class="ico i-logic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#e4defe" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h7a7 7 0 010 14H8z"/><path d="M4 13h4M4 19h4M22 16h6"/></svg></span><span class="name">LogicLab</span><span class="kind">Laboratório de lógica, com a Gaby</span></a></li>
+      <li><a class="app" href="https://expedrog-dev.github.io/travessia-inteligente/" rel="noopener"><span class="ico i-trav" aria-hidden="true"><svg viewBox="0 0 32 32" fill="#f5f2ea"><rect x="6" y="6" width="4" height="20" rx="1"/><rect x="14" y="6" width="4" height="20" rx="1"/><rect x="22" y="6" width="4" height="20" rx="1"/></svg></span><span class="name">Travessia Inteligente</span><span class="kind">Faixa de pedestre com ESP32, em grupo</span></a></li>
+      <li><a class="app" href="projetos/fonte-autoral.html"><span class="ico i-hand" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25c3-1 5-4 7-8l4-9 4 3-4 9c-2 4-5 6-9 7z"/><path d="M18 8l4 3"/></svg></span><span class="name">Pedro Hand</span><span class="kind">Fonte feita da minha caligrafia</span></a></li>
+      <li><a class="app" href="https://expedrog-dev.github.io/tronco-vet/" rel="noopener"><span class="ico i-tronco" aria-hidden="true"><svg viewBox="0 0 32 32" fill="#eaf5f2"><ellipse cx="16" cy="21" rx="6" ry="5"/><circle cx="9" cy="14" r="2.6"/><circle cx="13.5" cy="9.5" r="2.6"/><circle cx="18.5" cy="9.5" r="2.6"/><circle cx="23" cy="14" r="2.6"/></svg></span><span class="name">Tronco Vet+</span><span class="kind">Maquete 3D interativa, com a Mariane</span></a></li>
+      <li><a class="app" href="https://peoniadecor.pages.dev" rel="noopener"><span class="ico i-peonia" aria-hidden="true"><svg viewBox="0 0 32 32" fill="#fbd3df"><circle cx="16" cy="9.5" r="5"/><circle cx="22.2" cy="14" r="5"/><circle cx="19.8" cy="21.4" r="5"/><circle cx="12.2" cy="21.4" r="5"/><circle cx="9.8" cy="14" r="5"/><circle cx="16" cy="16" r="3.4" fill="#5e1830"/></svg></span><span class="name">Peônia Decor</span><span class="kind">Site de decoração de Natal, cliente</span></a></li>
+      <li><a class="app" href="projetos/robotica-iot.html"><span class="ico i-web" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="9" y="9" width="14" height="14" rx="2"/><path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4"/></svg></span><span class="name">Robótica e IoT</span><span class="kind">Projetos de automação, 2021 a 2022</span></a></li>
     </ul>
   </div>
-</section>
+</dialog>
 
-<section class="light" id="projetos" aria-labelledby="t-proj">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="t-proj">Projetos</h2><span class="eyebrow">05 destaques · 05 outros</span></div>
-    <div class="split">
-      <nav class="index" aria-label="Destaques">
-        <ol>
-          <li><a href="#pulso"><span>01</span>Pulso</a></li>
-          <li><a href="#languagehub"><span>02</span>LanguageHub</a></li>
-          <li><a href="#teos"><span>03</span>Teo's Doces</a></li>
-          <li><a href="#tirano"><span>04</span>O Tirano</a></li>
-          <li><a href="#ara"><span>05</span>Ara</a></li>
-        </ol>
-      </nav>
-      <div>
-        <article class="project" id="pulso" aria-labelledby="t-pulso">
-          <a class="stage-link" href="projetos/pulso.html" tabindex="-1" aria-hidden="true">
-            <figure class="stage">
-              <span class="tag eyebrow">PWA · iPhone</span>
-              <div class="phone"><video muted playsinline loop preload="none" poster="assets/images/posters/pulso.jpg" data-src=""></video></div>
-            </figure>
-          </a>
-          <div>
-            <div class="p-head"><h3 id="t-pulso">Pulso</h3><span class="status live">No ar</span></div>
-            <p class="p-desc">App de plantões médicos para uma pediatra: próximo plantão, aviso na hora de sair e ganhos do mês. Funciona sem internet.</p>
-            <ul class="tags" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>PWA</li><li>Vercel</li><li>MongoDB</li></ul>
-            <ol class="rdr" aria-label="Resumo do estudo de caso">
-              <li><h4>Referência</h4><p>Escala fixa, extras e trocas espalhados entre WhatsApp, agenda e memória.</p></li>
-              <li><h4>Decisão</h4><p>Uma tela inicial com uma única resposta: quando é o próximo plantão.</p></li>
-              <li><h4>Resultado</h4><p>Publicado, offline primeiro, com modo demonstração e tour guiado.</p></li>
-            </ol>
-            <div class="p-links">
-              <a class="btn btn-primary" href="projetos/pulso.html">Estudo de caso e demonstração</a>
-            </div>
-          </div>
-        </article>
+<dialog class="win" id="sobre" aria-labelledby="t-sobre">
+  <div class="win-bar"><div class="lights"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><i></i><i></i></div><span class="win-title">Sobre mim</span></div>
+  <div class="win-body">
+    <h2 id="t-sobre">Sobre mim</h2>
+    <div class="prose">
+      <p>Saí do interior do Mato Grosso do Sul para estudar <strong>Ciência da Computação na PUCPR</strong>, em Curitiba. Antes da faculdade, passei pela <strong>robótica</strong> (cerca de 45 projetos de automação e IoT) e pelo <strong>design gráfico</strong>.</p>
+      <p>Hoje junto as duas coisas: desenho a interface e construo o que faz ela funcionar, em projetos pessoais, de faculdade e para clientes.</p>
+    </div>
 
-        <article class="project" id="languagehub" aria-labelledby="t-lh">
-          <figure class="stage wine">
-            <span class="tag eyebrow">Web · em grupo</span>
-            <div class="screen"><video muted playsinline loop preload="none" poster="assets/images/posters/languagehub.jpg" data-src=""></video></div>
-          </figure>
-          <div>
-            <div class="p-head"><h3 id="t-lh">LanguageHub</h3><span class="status live">No ar</span></div>
-            <p class="p-desc">Plataforma de revisão de inglês com flashcards, revisão espaçada, quizzes, contas e progresso salvo.</p>
-            <ul class="tags" aria-label="Tecnologias"><li>Design de interface</li><li>Vercel</li><li>MongoDB</li></ul>
-            <div class="p-links"><a class="btn btn-primary" href="projetos/languagehub.html">Estudo de caso</a><a class="btn btn-line" href="https://languagehub-kappa.vercel.app/" rel="noopener">Abrir o site ↗</a></div>
-            <p class="credit">Grupo: Giovanna, Christian, Ashley, Otávio e Pedro. Minha parte: planejamento e desenvolvimento de todo o design.</p>
-          </div>
-        </article>
+    <h3>Caminho até aqui</h3>
+    <ol class="timeline">
+      <li><time>2021–2022</time><div><strong>Robótica e IoT</strong><p>TechBot / My Robot School, 90 h e cerca de 45 projetos.</p></div></li>
+      <li><time>2023</time><div><strong>New Office Completo</strong><p>CIA Cursos, 144 h.</p></div></li>
+      <li><time>2024</time><div><strong>Design Gráfico</strong><p>CIA Cursos, 100 h, com Photoshop, Illustrator e CorelDRAW. Participação na OBA.</p></div></li>
+      <li><time>2026</time><div><strong>Ciência da Computação na PUCPR</strong><p>Python 3 Mundo 1 (40 h) e Centro Acadêmico.</p></div></li>
+      <li><time>Out 2026</time><div><strong>Primeiro cliente</strong><p>Site da Teo's Doces, como desenvolvedor web freelance.</p></div></li>
+      <li><time>Dez 2026</time><div><strong>Pulso e LanguageHub no ar</strong><p>App de plantões e plataforma de inglês em grupo.</p></div></li>
+    </ol>
+    <a class="text-link" href="certificados.html">Ver certificados ↗</a>
 
-        <article class="project" id="teos" aria-labelledby="t-teos">
-          <figure class="stage ink">
-            <span class="tag eyebrow">Loja online · cliente</span>
-            <div class="screen"><video muted playsinline loop preload="none" poster="assets/images/posters/teos.jpg" data-src=""></video></div>
-          </figure>
-          <div>
-            <div class="p-head"><h3 id="t-teos">Teo's Doces</h3><span class="status live">No ar</span></div>
-            <p class="p-desc">Cardápio, sacola e pedido pelo WhatsApp para uma confeitaria, com área de administrador e integração com o Google Planilhas.</p>
-            <ul class="tags" aria-label="Tecnologias"><li>Next.js</li><li>Supabase</li><li>Netlify</li></ul>
-            <div class="p-links"><a class="btn btn-primary" href="projetos/teos-doces.html">Estudo de caso</a><a class="btn btn-line" href="https://teosdoces.com.br" rel="noopener">Abrir o site ↗</a></div>
-          </div>
-        </article>
-
-        <article class="project" id="tirano" aria-labelledby="t-tirano">
-          <figure class="stage">
-            <span class="tag eyebrow">Jogo 2D · Construct 3</span>
-            <div class="screen"><video muted playsinline loop preload="none" poster="assets/images/posters/tirano.jpg" data-src=""></video></div>
-          </figure>
-          <div>
-            <div class="p-head"><h3 id="t-tirano">O Tirano</h3><span class="status live">Publicado</span></div>
-            <p class="p-desc">Jogo narrativo em pixel art inspirado em Édipo Rei, com investigação e escolhas.</p>
-            <ul class="tags" aria-label="Tecnologias"><li>Construct 3</li><li>Game design</li><li>itch.io</li></ul>
-            <div class="p-links"><a class="btn btn-primary" href="projetos/o-tirano.html">Estudo de caso</a><a class="btn btn-line" href="https://expedro-dev.itch.io/o-tirano" rel="noopener">Jogar no itch.io ↗</a></div>
-            <p class="credit">Programação e direção: Pedro. Mapas: Maria.</p>
-          </div>
-        </article>
-
-        <article class="project" id="ara" aria-labelledby="t-ara">
-          <figure class="stage wine">
-            <span class="tag eyebrow">PWA · iPhone, iPad e Mac</span>
-            <div class="phone"><video muted playsinline loop preload="none" poster="assets/images/posters/ara.jpg" data-src=""></video></div>
-          </figure>
-          <div>
-            <div class="p-head"><h3 id="t-ara">Ara</h3><span class="status">Em evolução</span></div>
-            <p class="p-desc">Organizador pessoal gratuito e offline: agenda, finanças, saúde e estudos em um app instalado pelo navegador.</p>
-            <ul class="tags" aria-label="Tecnologias"><li>React</li><li>TypeScript</li><li>PWA</li></ul>
-            <div class="p-links"><a class="btn btn-primary" href="projetos/ara.html">Estudo de caso</a></div>
-          </div>
-        </article>
-
-        <div class="others">
-          <h3>Outros projetos</h3>
-          <ul class="rows">
-            <li><a href="projetos/quiz-logica.html"><strong>LogicLab</strong><span class="kind">Laboratório interativo de lógica · com a Gaby</span><span class="go">Abrir ↗</span></a></li>
-            <li><a href="https://expedrog-dev.github.io/travessia-inteligente/" rel="noopener"><strong>Travessia Inteligente</strong><span class="kind">Faixa de pedestre com ESP32, simulada no Wokwi · em grupo</span><span class="go">Abrir ↗</span></a></li>
-            <li><a href="projetos/fonte-autoral.html"><strong>Pedro Hand</strong><span class="kind">Fonte digital criada a partir da minha caligrafia</span><span class="go">Abrir ↗</span></a></li>
-            <li><a href="https://expedrog-dev.github.io/tronco-vet/" rel="noopener"><strong>Tronco Vet+</strong><span class="kind">Maquete 3D interativa · com a Mariane</span><span class="go">Abrir ↗</span></a></li>
-            <li><a href="https://peoniadecor.pages.dev" rel="noopener"><strong>Peônia Decor</strong><span class="kind">Site institucional de decoração de Natal · cliente</span><span class="go">Abrir ↗</span></a></li>
-          </ul>
-        </div>
-      </div>
+    <h3>Como eu trabalho</h3>
+    <div class="prose">
+      <p>Começo pelo problema e pelo desenho: telas, tipografia, cores e regras do produto. Depois construo em etapas pequenas.</p>
+      <p>Uso IA (Claude Code e Google Antigravity) para escrever parte do código. As decisões, a revisão de cada mudança e os testes no iPhone e no Mac ficam comigo. Pulso, Ara e este portfólio foram feitos assim.</p>
     </div>
   </div>
-</section>
+</dialog>
 
-<section class="journey" id="trajetoria" aria-labelledby="t-traj">
-  <span id="sobre"></span>
-  <div class="wrap">
-    <div class="sec-head"><h2 id="t-traj">Trajetória</h2><span class="eyebrow">De 2021 a hoje</span></div>
-    <div class="tablist" role="tablist" aria-label="Trajetória">
-      <button class="tab" role="tab" id="tab-historia" aria-controls="painel-historia" aria-selected="true">Minha história</button>
-      <button class="tab" role="tab" id="tab-linha" aria-controls="painel-linha" aria-selected="false" tabindex="-1">Linha do tempo</button>
-      <button class="tab" role="tab" id="tab-ia" aria-controls="painel-ia" aria-selected="false" tabindex="-1">Como trabalho com IA</button>
-      <button class="tab" role="tab" id="tab-hoje" aria-controls="painel-hoje" aria-selected="false" tabindex="-1">Hoje</button>
-    </div>
-
-    <div class="panel" role="tabpanel" id="painel-historia" aria-labelledby="tab-historia" tabindex="0">
-      <div class="panel-grid">
-        <span class="eyebrow">Minha história</span>
-        <div>
-          <p class="lead">Design e código no mesmo projeto, da primeira tela à publicação.</p>
-          <div class="prose">
-            <p>Saí do interior do Mato Grosso do Sul para estudar <strong>Ciência da Computação na PUCPR</strong>, em Curitiba. Antes da faculdade, passei pela <strong>robótica</strong> (cerca de 45 projetos de automação e IoT) e pelo <strong>design gráfico</strong>.</p>
-            <p>Hoje junto as duas coisas: desenho a interface e construo o que faz ela funcionar, em projetos pessoais, de faculdade e para clientes.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="painel-linha" aria-labelledby="tab-linha" tabindex="0" hidden>
-      <div class="panel-grid">
-        <span class="eyebrow">Linha do tempo</span>
-        <div>
-          <ol class="timeline">
-            <li><time>2021–2022</time><div><strong>Robótica e IoT</strong><p>TechBot / My Robot School · 90 h · cerca de 45 projetos.</p></div></li>
-            <li><time>2023</time><div><strong>New Office Completo</strong><p>CIA Cursos · 144 h.</p></div></li>
-            <li><time>2024</time><div><strong>Design Gráfico</strong><p>CIA Cursos · 100 h · Photoshop, Illustrator e CorelDRAW. Participação na OBA.</p></div></li>
-            <li><time>2026</time><div><strong>Ciência da Computação · PUCPR</strong><p>Python 3 Mundo 1 (40 h) e Centro Acadêmico.</p></div></li>
-            <li><time>Out 2026</time><div><strong>Primeiro cliente</strong><p>Site da Teo's Doces, como desenvolvedor web freelance.</p></div></li>
-            <li><time>Dez 2026</time><div><strong>Pulso e LanguageHub publicados</strong><p>App de plantões e plataforma de inglês em grupo.</p></div></li>
-          </ol>
-          <a class="text-link" href="certificados.html">Formação e certificados ↗</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="painel-ia" aria-labelledby="tab-ia" tabindex="0" hidden>
-      <div class="panel-grid">
-        <span class="eyebrow">Como trabalho com IA</span>
-        <div>
-          <p class="lead">A IA escreve parte do código. As decisões e a revisão são minhas.</p>
-          <ol class="steps">
-            <li><strong>Defino</strong><p>Problema, telas, tipografia, cores e regras do produto, antes de qualquer código.</p></li>
-            <li><strong>Construo em fases</strong><p>Com Claude Code e Google Antigravity, em etapas pequenas e com plano escrito.</p></li>
-            <li><strong>Reviso e testo</strong><p>Leio cada mudança, testo no iPhone e no Mac e mantenho testes automáticos.</p></li>
-            <li><strong>Publico e mantenho</strong><p>Coloco no ar, acompanho o uso real e ajusto.</p></li>
-          </ol>
-          <p class="note">Projetos feitos assim: Pulso, Ara e este portfólio.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="painel-hoje" aria-labelledby="tab-hoje" tabindex="0" hidden>
-      <div class="panel-grid">
-        <span class="eyebrow">Hoje</span>
-        <ul class="now">
-          <li><span class="eyebrow">Faculdade</span><p>Ciência da Computação na PUCPR e Centro Acadêmico do curso.</p></li>
-          <li><span class="eyebrow">Trabalho</span><p>Desenvolvedor web freelance desde outubro de 2026.</p></li>
-          <li><span class="eyebrow">Em construção</span><p>Ara: testes finais no iPhone e no iPad.</p></li>
-          <li><span class="eyebrow">Estudando</span><p>Linguagem C e inglês.</p></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contato" aria-labelledby="t-cont">
-  <div class="wrap">
-    <p class="eyebrow">Contato</p>
-    <h2 id="t-cont">Vamos conversar.</h2>
+<dialog class="win" id="contato" aria-labelledby="t-cont">
+  <div class="win-bar"><div class="lights"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button><i></i><i></i></div><span class="win-title">Contato</span></div>
+  <div class="win-body">
+    <h2 id="t-cont">Vamos conversar?</h2>
     <ul class="channels">
       <li><button class="channel" type="button" data-copy="ex.pedrog@gmail.com">
         <span class="eyebrow">E-mail · copiar</span>
@@ -249,13 +214,9 @@
         <span class="row"><strong data-cv-label>Baixar</strong><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3v9M5 8l4 4 4-4M3 15h12"/></svg></span>
       </a></li>
     </ul>
-    <div class="foot">
-      <span>Pedro Garcia · Curitiba, PR</span>
-      <nav aria-label="Outras páginas"><a href="colecao.html">Coleção</a><a href="certificados.html">Certificados</a></nav>
-    </div>
   </div>
-</section>
-</main>
+</dialog>
+
 <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

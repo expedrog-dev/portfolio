@@ -2,38 +2,26 @@
 
 :root {
   color-scheme: dark;
-  --p-bg: #0b0c10;
-  --p-surface: #14161d;
-  --p-surface-elevated: #1b1e27;
-  --p-text: #f2f0eb;
-  --p-muted: #a9acb8;
-  --p-border: rgba(242, 240, 235, 0.16);
-  --p-accent: #e2a3b2;
-  --p-btn-bg: #f2f0eb;
+  --p-bg: #0d0b1a;
+  --p-surface: #171329;
+  --p-surface-elevated: #221b3a;
+  --p-text: #f7f2fb;
+  --p-muted: #b6aec8;
+  --p-border: rgba(247, 242, 251, 0.16);
+  --p-accent: #f4a9c9;
+  --p-btn-bg: #f7f2fb;
   --p-btn-hover: #ffffff;
-  --p-btn-text: #0b0c10;
-  --p-focus: #a9bce4;
-  --p-chip-bg: rgba(226, 163, 178, 0.08);
-  --p-tour-bg: #14161d;
+  --p-btn-text: #0d0b1a;
+  --p-focus: #a99df2;
+  --p-chip-bg: rgba(244, 169, 201, 0.08);
+  --p-tour-bg: #171329;
   --p-tour-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
-  --p-hotspot: #e2a3b2;
-  --p-hotspot-ring: rgba(226, 163, 178, 0.35);
-  --p-empty-bg: #14161d;
+  --p-hotspot: #f4a9c9;
+  --p-hotspot-ring: rgba(244, 169, 201, 0.35);
+  --p-empty-bg: #171329;
   --p-phone-scale: 0.78;
 }
 
-/* Seções claras do estudo de caso usam a mesma paleta em versão clara. */
-.page-pulso .light {
-  --p-bg: #f2f0eb;
-  --p-surface: #f7f5f0;
-  --p-surface-elevated: #e7e4dc;
-  --p-text: #0b0c10;
-  --p-muted: #4f4d48;
-  --p-border: #d4d0c6;
-  --p-accent: #6b1d2f;
-  --p-chip-bg: rgba(107, 29, 47, 0.06);
-  --p-focus: #233458;
-}
 
 body.page-pulso {
   background: var(--ink);

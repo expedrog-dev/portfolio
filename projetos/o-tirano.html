@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0b0c10">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0b1a">
 <title>O Tirano · Estudo de caso · Pedro Garcia</title>
 <meta name="description" content="O Tirano: jogo narrativo 2D em pixel art inspirado em Édipo Rei, desenvolvido no Construct 3.">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=2027-2">
-<script src="../assets/js/site.js?v=2027-2" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css?v=2027-4">
+<script src="../assets/js/site.js?v=2027-4" defer></script>
 </head>
 <body>
 <a class="skip" href="#estudo-de-caso">Pular para o estudo de caso</a>
 
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pedro Garcia</a>
-    <nav class="nav" aria-label="Principal">
-      <a class="link" href="../index.html#projetos">Projetos</a>
-      <a class="link" href="../index.html#trajetoria">Trajetória</a>
-      <a class="link" href="#contato">Contato</a>
-      <a class="btn btn-line" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
-    </nav>
+<header class="menubar">
+  <a class="brand" href="../index.html" aria-label="Pedro Garcia, início"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">Pedro Garcia</span></a>
+  <nav aria-label="Principal">
+    <span class="item app-name" aria-hidden="true">O Tirano</span>
+    <a class="item" href="../index.html#projetos">Projetos</a>
+    <a class="item" href="../index.html#sobre">Sobre</a>
+    <a class="item" href="#contato">Contato</a>
+  </nav>
+  <div class="tray">
+    <a class="item" href="../assets/docs/curriculo-pedro-garcia.pdf" download data-cv data-cv-off="Currículo em breve"><span data-cv-label>Currículo</span></a>
+    <span class="clock" data-clock aria-hidden="true"></span>
   </div>
 </header>
 
@@ -63,19 +65,19 @@
 
 <section class="light" id="estudo-de-caso" aria-labelledby="t-cs">
   <div class="wrap">
-    <div class="sec-head"><h2 id="t-cs">Da tragédia ao jogo</h2><span class="eyebrow">Referência → Decisão → Resultado</span></div>
+    <div class="sec-head"><h2 id="t-cs">Da tragédia ao jogo</h2></div>
     <div class="split cs-body">
       <nav class="index" aria-label="Seções do estudo de caso">
         <ol>
-          <li><a href="#referencia"><span>01</span>Referência</a></li>
-          <li><a href="#decisao"><span>02</span>Decisão</a></li>
-          <li><a href="#resultado"><span>03</span>Resultado</a></li>
+          <li><a href="#referencia"><span>01</span>Ponto de partida</a></li>
+          <li><a href="#decisao"><span>02</span>O que decidi</a></li>
+          <li><a href="#resultado"><span>03</span>Como ficou</a></li>
           <li><a href="#creditos"><span>04</span>Créditos</a></li>
         </ol>
       </nav>
       <div>
         <section class="cs-section" id="referencia" aria-labelledby="t-ref">
-          <p class="eyebrow">Referência</p>
+          <p class="eyebrow">Ponto de partida</p>
           <h2 id="t-ref">E se você pudesse percorrer a história?</h2>
           <div class="cs-text">
             <p>Conheci a história de Édipo Rei em uma aula de Ética. A trama me chamou a atenção e comecei a imaginar como aquele conto grego poderia virar um jogo: um espaço para explorar, conversar com os personagens e acompanhar a investigação de Édipo.</p>
@@ -88,7 +90,7 @@
         </section>
 
         <section class="cs-section" id="decisao" aria-labelledby="t-dec">
-          <p class="eyebrow">Decisão</p>
+          <p class="eyebrow">O que decidi</p>
           <h2 id="t-dec">Da narrativa ao sistema de jogo</h2>
           <ul class="cs-list">
             <li><strong>Organizar o percurso</strong>O projeto separa a experiência em cenários, incluindo a estrada, a entrada de Tebas, a cidade e o palácio. Essa organização distribui encontros e acontecimentos ao longo do caminho.</li>
@@ -119,7 +121,7 @@
         </section>
 
         <section class="cs-section" id="resultado" aria-labelledby="t-res">
-          <p class="eyebrow">Resultado</p>
+          <p class="eyebrow">Como ficou</p>
           <h2 id="t-res">Literatura transformada em projeto</h2>
           <div class="cs-text">
             <p>Minha maior dificuldade foi aprender por conta própria a usar o Construct 3. Ao mesmo tempo, precisei pesquisar Édipo Rei, compreender melhor a narrativa e decidir como transformar seus acontecimentos em uma experiência de jogo.</p>
