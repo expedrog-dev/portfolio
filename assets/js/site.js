@@ -85,11 +85,29 @@
       });
       dots.forEach((d, k) => (k === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     };
-    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    let last = 0;
+    const go = (i) => { last = Date.now(); show(i); };
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    feat.querySelector('.prev').addEventListener('click', () => go(cur - 1));
+    feat.querySelector('.next').addEventListener('click', () => go(cur + 1));
+    feat.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    });
+    let x0 = null;
+    const stage = feat.querySelector('.stage');
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener('touchcancel', () => { x0 = null; });
     ['pointerenter', 'focusin'].forEach((ev) => feat.addEventListener(ev, () => { paused = true; }));
     ['pointerleave', 'focusout'].forEach((ev) => feat.addEventListener(ev, () => { paused = false; }));
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(() => { if (!paused && !document.hidden && !document.querySelector('dialog[open]')) show(cur + 1); }, 6000);
+      setInterval(() => { if (!paused && !document.hidden && Date.now() - last > 9000 && !document.querySelector('dialog[open]')) show(cur + 1); }, 6000);
     }
   }
 

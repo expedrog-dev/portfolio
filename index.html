@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=2027-4">
-<script src="assets/js/site.js?v=2027-4" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=2027-5">
+<script src="assets/js/site.js?v=2027-5" defer></script>
 </head>
 <body class="desk-page">
 <a class="skip" href="#projetos">Pular para os projetos</a>
@@ -56,13 +56,17 @@
 
   <section class="widget featured" aria-labelledby="t-destaque" data-featured>
     <div class="feat-head"><h2 class="eyebrow" id="t-destaque">Em destaque</h2><div class="dots" role="group" aria-label="Escolher projeto"><button type="button" aria-label="Mostrar Pulso" aria-current="true"></button><button type="button" aria-label="Mostrar Teo's Doces"></button><button type="button" aria-label="Mostrar Ara"></button><button type="button" aria-label="Mostrar LanguageHub"></button><button type="button" aria-label="Mostrar O Tirano"></button></div></div>
-    <ul class="slides">
+    <div class="stage">
+    <button class="nav-arrow prev" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nav-arrow next" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <ul class="slides" aria-live="polite">
         <li class="slide on phone"><button type="button" data-win="pulso"><span class="shot"><img src="assets/images/posters/pulso.jpg" alt="Tela inicial do Pulso no iPhone" loading="eager"></span><span class="cap"><strong>Pulso</strong><span>App de plantões para uma pediatra</span></span></button></li>
         <li class="slide" aria-hidden="true"><button type="button" data-win="teos" tabindex="-1"><span class="shot"><img src="assets/images/posters/teos.jpg" alt="Cardápio do site da Teo's Doces" loading="lazy"></span><span class="cap"><strong>Teo's Doces</strong><span>Loja online de uma confeitaria, cliente</span></span></button></li>
         <li class="slide phone" aria-hidden="true"><button type="button" data-win="ara" tabindex="-1"><span class="shot"><img src="assets/images/posters/ara.jpg" alt="Tela inicial do Ara" loading="lazy"></span><span class="cap"><strong>Ara</strong><span>Organizador pessoal para iPhone, iPad e Mac</span></span></button></li>
         <li class="slide" aria-hidden="true"><button type="button" data-win="languagehub" tabindex="-1"><span class="shot"><img src="assets/images/posters/languagehub.jpg" alt="Página inicial do LanguageHub" loading="lazy"></span><span class="cap"><strong>LanguageHub</strong><span>Revisão de inglês, projeto em grupo</span></span></button></li>
         <li class="slide" aria-hidden="true"><button type="button" data-win="tirano" tabindex="-1"><span class="shot"><img src="assets/images/posters/tirano.jpg" alt="Cena do jogo O Tirano em pixel art" loading="lazy"></span><span class="cap"><strong>O Tirano</strong><span>Jogo narrativo em pixel art</span></span></button></li>
     </ul>
+    </div>
   </section>
 
   <ul class="apps" id="projetos" aria-label="Projetos">
