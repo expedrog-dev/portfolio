@@ -230,9 +230,10 @@
   const projLink = document.querySelector('.menubar nav a.item[href$="#projetos"]');
   if (projLink) {
     const MENU = [
-      ['Principais', [['Pulso', 'projetos/pulso.html', 'pulso'], ["Teo's Doces", 'projetos/teos-doces.html', 'teos'], ['Ara', 'projetos/ara.html', 'ara'], ['LanguageHub', 'projetos/languagehub.html', 'languagehub'], ['O Tirano', 'projetos/o-tirano.html', 'tirano']]],
-      ['Outros', [['LogicLab', 'projetos/quiz-logica.html'], ['Pedro Hand', 'projetos/fonte-autoral.html'], ['Robótica e IoT', 'projetos/robotica-iot.html'], ['Travessia Inteligente', 'https://expedrog-dev.github.io/travessia-inteligente/'], ['Tronco Vet+', 'https://expedrog-dev.github.io/tronco-vet/'], ['Peônia Decor', 'https://peoniadecor.pages.dev']]],
-      ['Arquivo', [['Coleção', 'colecao.html'], ['Certificados', 'certificados.html']]],
+      ['Apps', [['Pulso', 'projetos/pulso.html', 'pulso'], ['Ara', 'projetos/ara.html', 'ara'], ['LanguageHub', 'projetos/languagehub.html', 'languagehub'], ['LogicLab', 'projetos/quiz-logica.html'], ['O Tirano', 'projetos/o-tirano.html', 'tirano']]],
+      ['Sites', [["Teo's Doces", 'projetos/teos-doces.html', 'teos'], ['Peônia Decor', 'https://peoniadecor.pages.dev'], ['Tronco Vet+', 'https://expedrog-dev.github.io/tronco-vet/']]],
+      ['Laboratório', [['Travessia Inteligente', 'https://expedrog-dev.github.io/travessia-inteligente/'], ['Robótica e IoT', 'projetos/robotica-iot.html'], ['Pedro Hand', 'projetos/fonte-autoral.html']]],
+      ['Mais', [['Certificados', 'certificados.html']]],
     ];
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
     const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -378,6 +379,38 @@
     toast.classList.add('on');
     setTimeout(() => toast.classList.remove('on'), 1800);
   }));
+
+  /* Menu do e-mail no Dock: escrever ou copiar. */
+  const mailBtn = document.querySelector('[data-mail-menu]');
+  const mailMenu = document.getElementById('menu-mail');
+  if (mailBtn && mailMenu) {
+    const items = () => [...mailMenu.querySelectorAll('[role="menuitem"]')];
+    const closeMail = (focusBack) => {
+      if (mailMenu.hidden) return;
+      mailMenu.hidden = true;
+      mailBtn.setAttribute('aria-expanded', 'false');
+      if (focusBack) mailBtn.focus();
+    };
+    const openMail = () => {
+      mailMenu.hidden = false;
+      mailBtn.setAttribute('aria-expanded', 'true');
+      const r = mailBtn.getBoundingClientRect();
+      const w = mailMenu.offsetWidth;
+      mailMenu.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+      mailMenu.style.top = Math.max(8, r.top - mailMenu.offsetHeight - 10) + 'px';
+      items()[0].focus();
+    };
+    mailBtn.addEventListener('click', (e) => { e.stopPropagation(); mailMenu.hidden ? openMail() : closeMail(); });
+    mailMenu.addEventListener('click', (e) => { if (e.target.closest('[role="menuitem"]')) setTimeout(() => closeMail(), 0); });
+    mailMenu.addEventListener('keydown', (e) => {
+      const list = items(); const i = list.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); closeMail(true); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); list[(i + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length].focus(); }
+      else if (e.key === 'Tab') closeMail();
+    });
+    document.addEventListener('click', (e) => { if (!mailMenu.contains(e.target)) closeMail(); });
+    addEventListener('resize', () => closeMail());
+  }
 
   /* Testador da fonte Pedro Hand (página fonte-autoral.html). */
   const fontText = document.getElementById('font-text');
