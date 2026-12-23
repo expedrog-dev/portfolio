@@ -136,7 +136,7 @@
     let targetScreenWidth = 304;
 
     if (vw < 740) {
-      targetScreenWidth = Math.max(230, Math.min(312, stageWidth - 28));
+      targetScreenWidth = Math.max(230, Math.min(312, stageWidth - 28, vw - 72));
     } else if (vw < 1060) {
       targetScreenWidth = 286;
     } else {
