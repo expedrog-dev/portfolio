@@ -153,6 +153,7 @@
             <li><strong>Cor por aba</strong>Cada aba tem a sua cor na moldura, para saber onde está sem ler. Um motor de cor garante contraste no claro e no escuro, inclusive na paleta que ela mesma monta.</li>
             <li><strong>Modo discreto</strong>Os avisos na tela bloqueada não mostram local nem valores: o celular fica em cima da mesa no hospital.</li>
             <li><strong>Fala ou digita</strong>Dá para registrar um plantão por voz (“extra amanhã às 7 no Hospital X, mil e quinhentos”) e revisar antes de salvar.</li>
+            <li><strong>Próximo plantão sem abrir o app</strong>Um widget mostra o próximo plantão na tela inicial do iPhone e do Android, e um mini-painel faz o mesmo no computador. Por padrão aparecem só dia e horário, nunca valores nem dados de paciente.</li>
           </ul>
         </section>
 
@@ -164,6 +165,7 @@
             <li><strong>Dados no aparelho</strong>IndexedDB com Dexie: o app abre e funciona sem internet.</li>
             <li><strong>Conta e sincronização</strong>Funções serverless (que rodam sob demanda) na Vercel, MongoDB Atlas e Better Auth, com fila de mudanças offline e “a mais recente vence” entre iPhone e Mac.</li>
             <li><strong>Avisos com o app fechado</strong>Web Push com chaves VAPID e um agendador externo a cada 5 minutos.</li>
+            <li><strong>Widget com chave própria</strong>Cada aparelho recebe uma chave que só lê o resumo e pode ser desligada a qualquer momento. O servidor guarda apenas o hash dela (uma impressão que não revela a chave).</li>
             <li><strong>Demonstração isolada</strong>Banco local separado, armazenamento com prefixo próprio e uma trava central que bloqueia qualquer chamada ao servidor. Só este portfólio pode exibir o app num iframe (CSP <code>frame-ancestors</code>), o que também protege o login real de clickjacking (cliques sequestrados por outra página).</li>
           </ul>
           <figure class="diagram-slot">
