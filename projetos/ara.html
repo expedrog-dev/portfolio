@@ -47,7 +47,7 @@
           <div><dt class="eyebrow">Tipo</dt><dd>PWA (app instalado pelo navegador)</dd></div>
           <div><dt class="eyebrow">Aparelhos</dt><dd>iPhone, iPad e Mac</dd></div>
           <div><dt class="eyebrow">Stack</dt><dd>React 19 · TypeScript · Vite</dd></div>
-          <div><dt class="eyebrow">Dados</dt><dd>No aparelho, com Dexie</dd></div>
+          <div><dt class="eyebrow">Dados</dt><dd>No aparelho (Dexie), sincronização opcional com MongoDB</dd></div>
         </dl>
       </div>
       <div class="cs-phones">
@@ -86,8 +86,10 @@
           <h2 id="t-decisao">Primeiro no aparelho</h2>
           <ul class="cs-list">
             <li><strong>Offline primeiro</strong>Os dados ficam no próprio aparelho, no IndexedDB (banco do navegador) por meio do Dexie. O app abre e funciona sem internet.</li>
-            <li><strong>Conta opcional</strong>Quem quiser cria uma conta e sincroniza entre aparelhos. A sincronização usa funções na Vercel e um banco MongoDB Atlas.</li>
+            <li><strong>Conta opcional</strong>Quem quiser cria uma conta com e-mail e sincroniza entre aparelhos. Se esquecer a senha, recebe um código por e-mail. A sincronização usa funções na Vercel e um banco MongoDB Atlas.</li>
             <li><strong>Estudos com começo e fim</strong>O Ara pergunta a etapa de estudo (escola, faculdade, pós, mestrado ou doutorado) e sugere o período letivo. Ele mostra quanto falta e calcula a nota que ainda falta para passar.</li>
+            <li><strong>Tarefas em listas</strong>As tarefas ficam em listas lado a lado, como no Google Tarefas, separadas da agenda. Cada aba pode ser vista em cartões, em lista ou em colunas.</li>
+            <li><strong>Sem começar do zero</strong>Dá para trazer dados do Google Keep, do Google Tarefas, do Todoist, do app Saúde do iPhone, de apps de dieta e treino ou de uma planilha.</li>
           </ul>
         </section>
         <section class="cs-section" id="resultado" aria-labelledby="t-resultado">
@@ -95,6 +97,7 @@
           <h2 id="t-resultado">Finalizado e aberto para testes</h2>
           <div class="cs-text">
             <p>O app roda como PWA no iPhone, no iPad e no Mac. Os testes automáticos usam Vitest (testes de unidade) e Playwright (testes no navegador).</p>
+            <p>Antes de abrir, conferi as telas em oito tamanhos de iPhone e iPad e passei o app por revisões com agentes de IA nas áreas jurídica, de nutrição e de saúde. Elas acharam riscos reais, como um toque duplo que marcava também a dose de remédio da noite, e eu corrigi. Essas revisões ajudam, mas não substituem advogado, nutricionista ou médico.</p>
             <p>Para conhecer sem cadastro, a demonstração abre com pessoas e números fictícios. As imagens são do app em modo de teste. O código ainda é privado.</p>
           </div>
         </section>
